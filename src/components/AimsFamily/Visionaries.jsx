@@ -2,55 +2,6 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { fadeUp } from '@/_lib/motion';
 
-const DEFAULTS = {
-  headingLight: 'The Visionaries Behind',
-  headingBold: 'AIMS IBS',
-  items: [
-    {
-      name: 'Dr. Venkatesh Arakeri',
-      role: 'Director, Principal',
-      image: { url: 'images/about-us/visionaries-img-5.webp', alt: 'Dr. Venkatesh Arakeri' },
-    },
-    {
-      name: 'Ambika Venkatesh Arakeri',
-      role: 'Executive Director',
-      image: { url: 'images/about-us/visionaries-img-6.webp', alt: 'Ambika Venkatesh Arakeri' },
-    },
-    {
-      name: 'Dr. Chandra Sekhar Korapala',
-      role: 'Trustee',
-      image: { url: 'images/about-us/visionaries-img-3.webp', alt: 'Dr. Chandra Sekhar Korapala' },
-    },
-    {
-      name: 'Rekha Aswathanarayana',
-      role: 'Director- Admissions',
-      image: { url: 'images/about-us/visionaries-img-9.webp', alt: 'Rekha Aswathanarayana' },
-    },
-    {
-      name: 'Satish Narayanaswamy',
-      role: 'Trustee',
-      image: { url: 'images/about-us/visionaries-img-1.webp', alt: 'Satish Narayanaswamy' },
-    },
-    {
-      name: 'Soumya Krishnamurthy',
-      role: 'Director- Training & Placements',
-      image: { url: 'images/about-us/visionaries-img-2.webp', alt: 'Soumya Krishnamurthy' },
-    },
-    {
-      name: 'K J Hemanth Kumar',
-      role: 'Trustee',
-      image: { url: 'images/about-us/visionaries-img-4.webp', alt: 'K J Hemanth Kumar' },
-    },
-    { name: 'Ramya J', role: 'Director', image: { url: 'images/about-us/visionaries-img-7.webp', alt: 'Ramya J' } },
-    {
-      name: 'Dr. Vinaychandra Mahendrakar',
-      role: 'Trustee',
-      image: { url: 'images/about-us/visionaries-img-8.webp', alt: 'Dr. Vinaychandra Mahendrakar' },
-    },
-    { name: 'Suma D B', role: 'Director', image: { url: 'images/about-us/visionaries-img-10.webp', alt: 'Suma D B' } },
-  ],
-};
-
 const ease = 'easeOut';
 
 const inView = {
@@ -75,16 +26,18 @@ const squareVariant = {
 };
 
 function getImgSrc(image) {
-  if (!image?.url) return '';
-  return image.url.startsWith('http') ? image.url : process.env.IMG_PATH + image.url;
+  if (!image?.url) return null;
+  if (image.url.startsWith('http')) return image.url;
+  return `/${image.url.replace(/^\//, '')}`;
 }
 
 export default function Visionaries({ data }) {
-  const d = {
-    headingLight: data?.headingLight || DEFAULTS.headingLight,
-    headingBold: data?.headingBold || DEFAULTS.headingBold,
-    items: data?.items?.length ? data.items : DEFAULTS.items,
-  };
+  const headingLight = data?.headingLight || 'The Visionaries Behind';
+  const headingBold = data?.headingBold || 'AIMS IBS';
+  const items = data?.items || [];
+
+  // Nothing to show yet — wait for DB data
+  if (!items.length) return null;
 
   return (
     <section className="relative overflow-hidden bg-white py-12 lg:py-[90px]">
@@ -104,12 +57,12 @@ export default function Visionaries({ data }) {
           {...inView}
           className="text-center text-[28px] leading-9 sm:text-[32px] lg:text-[48px] lg:leading-13"
         >
-          <span className="font-light">{d.headingLight} </span>
-          <span className="font-semibold italic">{d.headingBold}</span>
+          <span className="font-light">{headingLight} </span>
+          <span className="font-semibold italic">{headingBold}</span>
         </motion.h2>
 
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:mt-10 lg:grid-cols-3 lg:gap-5">
-          {d.items.map((v, i) => (
+          {items.map((v, i) => (
             <motion.li key={v.name + i} variants={cardVariant} custom={i % 3} {...inView}>
               <article className="group relative h-43 bg-[url('/images/about-us/image-bg.webp')] bg-cover bg-center p-2.5 transition-all duration-500 ease-out hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(75,58,158,0.35)] sm:h-[190px] lg:h-[219px]">
                 <div className="relative flex h-full items-center overflow-hidden bg-white">
@@ -121,7 +74,7 @@ export default function Visionaries({ data }) {
                     <p className="mt-2 text-xs text-black/70 lg:text-[11px] xl:text-[14px]">{v.role}</p>
                   </div>
 
-                  {/* Background shape + photo */}
+                  {/* Photo — only if URL exists in DB */}
                   <div className="absolute inset-y-0 right-0 w-[52%]">
                     <div className="absolute inset-0 bg-[url('/images/about-us/visionaries-bg-img.webp')] bg-contain bg-right bg-no-repeat transition-transform duration-500 ease-out group-hover:scale-110" />
                     {getImgSrc(v.image) && (

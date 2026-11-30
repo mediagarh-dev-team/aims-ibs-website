@@ -9,12 +9,14 @@ export default function MainAimsFamliy({ data = null }) {
   const welcomeData = data?.welcomeFamily;
   const visionData = data?.visionaries;
 
-  /* ── Banner props — fall back to hardcoded if not in DB yet ── */
-  const bannerImage = banner?.image?.url
-    ? banner.image.url.startsWith('http')
-      ? banner.image.url
-      : '/' + banner.image.url
-    : '/images/about-us/aiims-family-bg-img.webp';
+  /* ── Resolve any image URL from DB (relative or Cloudinary) ── */
+  function resolveUrl(url, fallback) {
+    if (!url) return fallback;
+    if (url.startsWith('http')) return url; // Cloudinary
+    return `/${url.replace(/^\//, '')}`; // local — ensure leading slash
+  }
+
+  const bannerImage = resolveUrl(banner?.image?.url, null);
 
   return (
     <>

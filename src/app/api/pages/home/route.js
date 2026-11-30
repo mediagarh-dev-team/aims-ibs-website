@@ -1,10 +1,9 @@
 /**
  * GET /api/pages/home
  *
- * Public endpoint (no auth) — returns published home page content.
- * Returns 404 when the page is not yet published.
- *
- * Cache via Next.js route segment config (1 hour ISR).
+ * Public endpoint — returns home page content from DB.
+ * Always returns data when a document exists regardless of isPublished.
+ * isPublished is an admin-visible status flag, not a content gate.
  */
 
 import { connectDB } from '@/lib/mongodb';
@@ -18,15 +17,11 @@ export async function GET() {
     await connectDB();
 
     const doc = await HomePage.findOne(
-      { _key: 'home', isPublished: true },
+      { _key: 'home' },
       { _key: 0, __v: 0 }
     ).lean();
 
-    if (!doc) {
-      return successResponse(null, 'Home page not published yet');
-    }
-
-    return successResponse(doc, 'Home page content fetched');
+    return successResponse(doc ?? null, doc ? 'Home page content fetched' : 'No document found');
   } catch (err) {
     console.error('[GET /api/pages/home]', err);
     return errorResponse('Internal server error', 500);
