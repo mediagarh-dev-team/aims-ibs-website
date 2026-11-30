@@ -11,6 +11,7 @@ import { useEffect, useState, useCallback, useRef } from 'react';
 import { Save, Eye, AlertCircle, CheckCircle2, Loader2, ChevronDown, Plus } from 'lucide-react';
 import { useAdminAuth } from '../AdminAuthProvider';
 import { Field, TextInput, TextArea, ImageUpload, ListEditor } from '../fields';
+import PageSeoSection from './PageSeoSection';
 
 /* ── Toast ───────────────────────────────────────────────────── */
 function Toast({ msg, type }) {
@@ -475,6 +476,24 @@ export default function AimsIBSFamilyEditor() {
           <Form data={data[key] ?? {}} onChange={(v) => updateSection(key, v)} />
         </Section>
       ))}
+
+      <PageSeoSection
+        slug="aims-ibs-family"
+        pageName="AIMS IBS Family"
+        pagePath="/aims-ibs-family"
+        open={openSection === '__seo__'}
+        onToggle={() =>
+          setOpenSection((prev) => {
+            const next = prev === '__seo__' ? null : '__seo__';
+            if (next) {
+              requestAnimationFrame(() => {
+                document.getElementById('seo-aims-ibs-family')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              });
+            }
+            return next;
+          })
+        }
+      />
 
       <Toast msg={toast.msg} type={toast.type} />
     </div>

@@ -3,6 +3,7 @@ import "./globals.css";
 import { headers } from "next/headers";
 import Header from "@/components/Layout/Header";
 import Footer from "@/components/Layout/Footer";
+import { buildOrganisationJsonLd } from "@/_helper/seo";
 
 const ibmPlexSans = localFont({
   src: "./fonts/IBM Plex Sans.woff2",
@@ -24,10 +25,10 @@ const generalSans = localFont({
 
 export const metadata = {
   title: {
-    default: "Next.js Starter",
-    template: "%s | Next.js Starter",
+    default: "AIMS IBS Business School Bangalore",
+    template: "%s | AIMS IBS",
   },
-  description: "Next.js App Router + JavaScript + Tailwind CSS + shadcn/ui starter",
+  description: "AIMS IBS is a top-ranked business school in Bangalore offering MBA, PGDM and executive management programs.",
 };
 
 export default async function RootLayout({ children }) {
@@ -38,6 +39,13 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="en" className={`${ibmPlexSans.variable} ${generalSans.variable}`}>
       <body suppressHydrationWarning className={isAdmin ? "bg-[#F4F6FB] font-sans antialiased" : ""}>
+        {/* Organisation JSON-LD — injected once for all public pages */}
+        {!isAdmin && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(buildOrganisationJsonLd()) }}
+          />
+        )}
         {isAdmin ? (
           children
         ) : (

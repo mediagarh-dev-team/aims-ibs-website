@@ -1,15 +1,10 @@
-import { generateSEO } from "@/_helper/seo";
-import MainStudentFeedback from "@/components/StudentFeedback/MainStudentFeedback";
+﻿import { getSeoData } from '@/lib/getSeoData';
+import MainStudentFeedback from '@/components/StudentFeedback/MainStudentFeedback';
 
-export const metadata = generateSEO({
-  title: "Welcome to the AIMS IBS Family | AIMS IBS Business School",
-  description: "AIMS IBS is a top-ranked business school in Bangalore offering MBA, PGDM and executive management programs with global collaborations and 100% placement support.",
-  keywords: "MBA Bangalore, PGDM Bangalore, business school Bangalore, AIMS IBS, management college",
-  image: "/images/about-us/family-img.webp",
-  path: "/ ",
-  index: true,
-});
+export async function generateMetadata() {
+  return getSeoData('share-your-feedback');
+}
 
-export default function ShareYourFeedbackPage() {
+export default function ShareFeedbackPage() {
   return <MainStudentFeedback />;
 }

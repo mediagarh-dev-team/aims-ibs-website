@@ -1,25 +1,13 @@
+'use client';
+
 import CommonBanner from '../Common/CommonBanner';
 import WelcomeFamily from './WelcomeFamily';
 import Visionaries from './Visionaries';
-import { connectDB } from '@/lib/mongodb';
-import AimsIBSFamilyPage from '@/models/AimsIBSFamilyPage';
 
-async function getFamilyPageData() {
-  try {
-    await connectDB();
-    const doc = await AimsIBSFamilyPage.findOne({ _key: 'aims-ibs-family' }).lean();
-    return doc || null;
-  } catch {
-    return null;
-  }
-}
-
-export default async function MainAimsFamliy() {
-  const pageData = await getFamilyPageData();
-
-  const banner = pageData?.banner;
-  const welcomeData = pageData?.welcomeFamily;
-  const visionData = pageData?.visionaries;
+export default function MainAimsFamliy({ data = null }) {
+  const banner = data?.banner;
+  const welcomeData = data?.welcomeFamily;
+  const visionData = data?.visionaries;
 
   /* ── Banner props — fall back to hardcoded if not in DB yet ── */
   const bannerImage = banner?.image?.url

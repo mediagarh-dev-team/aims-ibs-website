@@ -1,17 +1,29 @@
-import { generateSEO } from "@/_helper/seo";
-import MainAimsFamliy from "@/components/AimsFamily/MainAimsFamliy";
+﻿import { getSeoData } from '@/lib/getSeoData';
+import MainAimsFamliy from '@/components/AimsFamily/MainAimsFamliy';
 
-export const dynamic = 'force-dynamic'; // always fetch fresh from DB
+export const dynamic = 'force-dynamic';
 
-export const metadata = generateSEO({
-  title: "Welcome to the AIMS IBS Family | AIMS IBS Business School",
-  description: "AIMS IBS is a top-ranked business school in Bangalore offering MBA, PGDM and executive management programs with global collaborations and 100% placement support.",
-  keywords: "MBA Bangalore, PGDM Bangalore, business school Bangalore, AIMS IBS, management college",
-  image: "/images/about-us/family-img.webp",
-  path: "/aims-ibs-family",
-  index: true,
-});
+export async function generateMetadata() {
+  return getSeoData('aims-ibs-family');
+}
 
-export default function AimsIBSFamilyPage() {
-  return <MainAimsFamliy />;
+async function getFamilyPageContent() {
+  try {
+    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL?.startsWith('http')
+      ? process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, '')
+      : 'http://localhost:3000';
+    const res = await fetch(`${baseUrl}/api/pages/aims-ibs-family`, {
+      next: { revalidate: 60 },
+    });
+    if (!res.ok) return null;
+    const json = await res.json();
+    return json?.data ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export default async function AimsIBSFamilyPage() {
+  const pageData = await getFamilyPageContent();
+  return <MainAimsFamliy data={pageData} />;
 }
