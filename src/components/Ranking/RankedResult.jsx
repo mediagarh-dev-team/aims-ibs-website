@@ -4,6 +4,24 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 
 /* ─────────────────────────────────────────────
+   Stats data
+───────────────────────────────────────────── */
+const stats = [
+  {
+    value: '26',
+    label: 'Years in Management Education',
+  },
+  {
+    value: '8200+',
+    label: 'Alumni working in 16 countries & 28 cities',
+  },
+  {
+    value: '7',
+    label: 'Partner institutions in 4 countries',
+  },
+];
+
+/* ─────────────────────────────────────────────
    Motion variants
 ───────────────────────────────────────────── */
 const sectionVariants = {
@@ -20,6 +38,11 @@ const textContainerVariants = {
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.65, ease: 'easeOut' } },
+};
+
+const statRowVariants = {
+  hidden: { opacity: 0, y: 18 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: 'easeOut' } },
 };
 
 // Right image: zoom-in + fade
@@ -82,13 +105,13 @@ export default function RankedResult() {
         />
       </motion.div>
 
-      {/* Top-right — violet/light dot grid (reuse same asset, tinted via mix-blend) */}
+      {/* Top-right — violet/light dot grid */}
       <motion.div
         custom={0.15}
         variants={shapeVariants}
         aria-hidden="true"
         className="pointer-events-none absolute right-4 top-4 h-14 w-14
-                   sm:right-6 sm:top-6 sm:h-16 sm:w-16  lg:right-8 lg:top-8 lg:h-20 lg:w-20"
+                   sm:right-6 sm:top-6 sm:h-16 sm:w-16 lg:right-8 lg:top-8 lg:h-20 lg:w-20"
       >
         <Image
           src={process.env.IMG_PATH + 'images/ranking/Group_157.webp'}
@@ -112,56 +135,49 @@ export default function RankedResult() {
         className="pointer-events-none absolute bottom-0 right-0 h-5 w-16 bg-brand-orange
                    lg:h-[50px] lg:w-[150px]"
       />
+
       {/* ══════════════════════════════════
           Main two-column layout
       ══════════════════════════════════ */}
       <div className="custom-container relative z-10 py-20 xl:py-24">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-14 xl:gap-20">
-          {/* ── LEFT: Text content ── */}
-          <motion.div variants={textContainerVariants} className="flex-1 lg:max-w-[52%]">
+          {/* ── LEFT: Text content + Stats ── */}
+          <motion.div variants={textContainerVariants} className="flex-1 lg:max-w-[60%]">
             {/* Heading */}
             <motion.h2
               variants={fadeUp}
-              className=" leading-tight text-white
-                         text-[30px] lg:text-[34px] xl:text-[48px] "
+              className="text-[30px] leading-tight text-white lg:text-[34px] xl:text-[48px] flex gap-2"
             >
-              <span className="block font-light">Ranked. Respected.</span>
-              <span className="block font-bold italic">Result-Oriented.</span>
+              Unbeatable <span className="block font-bold italic">Legacy</span>
             </motion.h2>
 
-            {/* Sub-heading */}
-            <motion.p
+            {/* Stats List */}
+            <motion.dl
               variants={fadeUp}
-              className="mt-2 md:mt-4 text-[13px] leading-relaxed text-white
-                         sm:text-[15px] xl:text-[16px] font-general-sans"
+              className="mt-7 divide-y divide-white/20 border-y border-white/20 sm:mt-8 xl:mt-10"
             >
-              One of India&rsquo;s best B-Schools, with global links and real-world learning.
-            </motion.p>
-
-            {/* Body copy */}
-            <motion.p
-              variants={fadeUp}
-              className="mt-3 md:mt-5 text-[13px] leading-[1.8] text-white
-                         sm:text-[15px] xl:text-[16px] font-general-sans"
-            >
-              At AIMS IBS, over 6000 of our students are now building careers across 27 cities and 15 countries. Our
-              campus has been ranked among the top B-Schools in South India, and companies trust us, with 4300+
-              recruiters hiring our talent. The best part? These numbers aren&rsquo;t just stats.
-            </motion.p>
-
-            <motion.p
-              variants={fadeUp}
-              className=" text-[13px] leading-[1.8] text-white 
-                         sm:text-[15px] xl:text-[16px] font-general-sans"
-            >
-              They&rsquo;re proof that when you choose AIMS IBS, you&rsquo;re choosing a future that&rsquo;s already
-              been built, and it&rsquo;s waiting for you to walk into it.
-            </motion.p>
+              {stats.map((item) => (
+                <motion.div
+                  key={item.label}
+                  variants={statRowVariants}
+                  className="grid grid-cols-[105px_1fr] items-center gap-4 py-4
+                             sm:grid-cols-[140px_1fr] sm:gap-6 sm:py-5
+                             xl:grid-cols-[165px_1fr] xl:gap-8 xl:py-6"
+                >
+                  <dt className="text-[28px] font-bold leading-none tracking-tight text-white sm:text-[36px] xl:text-[42px]">
+                    {item.value}
+                  </dt>
+                  <dd className="text-[13px] font-normal leading-snug text-white/95 sm:text-[15px] xl:text-[17px]">
+                    {item.label}
+                  </dd>
+                </motion.div>
+              ))}
+            </motion.dl>
           </motion.div>
 
           {/* ── RIGHT: Campus / Students photo ── */}
           <motion.div variants={imgVariants} className="w-full overflow-hidden lg:flex-1">
-            <div className="relative w-full overflow-hidden aspect-square">
+            <div className="relative aspect-square w-full overflow-hidden">
               <Image
                 src={process.env.IMG_PATH + 'images/ranking/Rectangle_3466939.webp'}
                 alt="AIMS IBS students sitting on campus steps"
