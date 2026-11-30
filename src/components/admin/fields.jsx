@@ -68,7 +68,8 @@ export function Toggle({ checked = false, onChange, label }) {
    ───────────────────────────────────────────────────────────────
    variant:
      "square"    — 1:1 square, fills grid cell  (default, used in grid lists)
-     "landscape" — wide 16:9 strip, 120px tall  (bg images, posters, ranked bg)
+     "landscape" — wide 16:9 strip, 180px tall  (bg images, posters, ranked bg)
+     "portrait"  — fixed 160×200px preview, left-aligned (tall section images)
      "inline"    — small fixed box 112×72px placed LEFT of alt text
                    (program card images, partner logos, single images in forms)
    ═══════════════════════════════════════════════════════════════ */
@@ -125,7 +126,8 @@ export function ImageUpload({ value, onChange, folder = 'aims-ibs', variant = 's
   const boxCls =
     {
       square: 'aspect-square w-full', // fills grid cell — no fixed dimension
-      landscape: 'w-full h-[110px]', // full-width horizontal strip
+      landscape: 'w-full h-[180px]', // full-width horizontal strip
+      portrait: 'w-[160px] h-[200px]', // fixed portrait preview, left-aligned
       inline: 'w-28 h-[72px] shrink-0', // small fixed box
     }[variant] ?? 'aspect-square w-full';
 

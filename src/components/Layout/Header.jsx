@@ -44,6 +44,7 @@ const NAV_LINKS = [
     label: 'Why AIMS IBS',
     href: '#',
     children: [
+      { label: '21 Reasons to choose AIMS IBS', href: '/21-reasons' },
       { label: 'Innovative Pedagogy', href: '/value-added-programs-pedagogy' },
       { label: 'Our 360-degree Training approach', href: '/our-360-degree-training-approach' },
       { label: 'Industry-Relevant Certificate', href: '/industry-relevant-certifications' },

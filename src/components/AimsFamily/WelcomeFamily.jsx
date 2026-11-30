@@ -3,11 +3,9 @@ import { motion } from 'framer-motion';
 import { fadeLeft, fadeUp, stagger, viewport } from '@/_lib/motion';
 
 const ease = 'easeOut';
-
 const sectionStagger = stagger(0.2);
 const textStagger = stagger(0.15);
 
-// Decorative shapes
 const boxesLeft = {
   hidden: { opacity: 0, x: -60 },
   visible: { opacity: 1, x: 0, transition: { duration: 0.9, ease } },
@@ -21,7 +19,23 @@ const shapeBottom = {
   visible: { opacity: 1, x: 0, y: 0, transition: { duration: 1, ease, delay: 0.3 } },
 };
 
-export default function WelcomeFamily() {
+/* Default fallbacks (shown until DB data is loaded or if section is empty) */
+const DEFAULTS = {
+  headingLight: 'Welcome to the',
+  headingBold: 'AIMS IBS Family',
+  subtext: 'Your goals have a home. And it starts right here.',
+  bodyText: `At AIMS IBS, we see more than just students, we see futures taking shape.\nWith industry-integrated programs, hands-on learning, and mentors who truly care, we\u2019re here to turn your potential into performance. Our alumni thrive in top MNCs across the globe, and you could be next.\nThis isn\u2019t just about education, it\u2019s about transformation. About helping you grow, lead, and belong.\nStep in with ambition. Step out with direction.`,
+  image: { url: '', publicId: '', alt: 'AIMS IBS campus and faculty' },
+};
+
+export default function WelcomeFamily({ data }) {
+  const d = { ...DEFAULTS, ...data };
+  const imgSrc = d.image?.url
+    ? d.image.url.startsWith('http')
+      ? d.image.url
+      : process.env.IMG_PATH + d.image.url
+    : process.env.IMG_PATH + 'images/about-us/family-img.webp';
+
   return (
     <motion.section
       variants={sectionStagger}
@@ -30,7 +44,7 @@ export default function WelcomeFamily() {
       viewport={viewport}
       className="relative overflow-hidden bg-[#43358F] py-14 lg:py-[73px]"
     >
-      {/* 3x3 boxes, top-left and top-right (move in from the sides) */}
+      {/* Decorative shapes */}
       <motion.div
         aria-hidden="true"
         variants={boxesLeft}
@@ -41,8 +55,6 @@ export default function WelcomeFamily() {
         variants={boxesRight}
         className="pointer-events-none absolute right-4 top-4 h-5 w-11 bg-[url('/images/about-us/bg-shap-1.webp')] bg-contain bg-right bg-no-repeat md:right-8 md:h-7 md:w-16 lg:right-[2%] 3xl:right-[5%] 2xl:top-[71px] 2xl:h-9 2xl:w-21"
       />
-
-      {/* Bottom-right shape (slides up and in) */}
       <motion.div
         aria-hidden="true"
         variants={shapeBottom}
@@ -51,11 +63,11 @@ export default function WelcomeFamily() {
 
       <div className="custom-container relative">
         <div className="grid items-center gap-8 md:grid-cols-[42%_1fr] md:gap-10 xl:grid-cols-[524px_1fr] xl:gap-[126px]">
-          {/* Left: image (add your own) */}
+          {/* Left: image */}
           <motion.div variants={fadeLeft} className="group relative aspect-[524/538] w-full overflow-hidden">
             <Image
-              src={process.env.IMG_PATH + 'images/about-us/family-img.webp'}
-              alt="AIMS IBS campus and faculty"
+              src={imgSrc}
+              alt={d.image?.alt || 'AIMS IBS campus and faculty'}
               fill
               sizes="(min-width: 1280px) 524px, (min-width: 768px) 42vw, 100vw"
               quality={100}
@@ -67,28 +79,29 @@ export default function WelcomeFamily() {
           {/* Right: content */}
           <motion.div variants={textStagger}>
             <motion.h2 variants={fadeUp} className="text-[28px] leading-tight text-white sm:text-[32px] lg:text-[48px]">
-              <span className="block font-light">Welcome to the</span>
-              <span className="block font-semibold italic">AIMS IBS Family</span>
+              <span className="block font-light">{d.headingLight}</span>
+              <span className="block font-semibold italic">{d.headingBold}</span>
             </motion.h2>
 
-            <motion.p variants={fadeUp} className="mt-4 text-sm text-white/90 lg:text-[16px]">
-              Your goals have a home. And it starts right here.
-            </motion.p>
+            {d.subtext && (
+              <motion.p variants={fadeUp} className="mt-4 text-sm text-white/90 lg:text-[16px]">
+                {d.subtext}
+              </motion.p>
+            )}
 
-            <motion.p
-              variants={fadeUp}
-              className="mt-6 max-w-[600px] text-sm leading-relaxed text-white/90 lg:text-[16px] lg:leading-[1.7]"
-            >
-              At AIMS IBS, we see more than just students, we see futures taking shape.
-              <br />
-              With industry-integrated programs, hands-on learning, and mentors who truly care, we&rsquo;re here to turn
-              your potential into performance. Our alumni thrive in top MNCs across the globe, and you could be next.
-              <br />
-              This isn&rsquo;t just about education, it&rsquo;s about transformation. About helping you grow, lead, and
-              belong.
-              <br />
-              Step in with ambition. Step out with direction.
-            </motion.p>
+            {d.bodyText && (
+              <motion.div
+                variants={fadeUp}
+                className="mt-6 max-w-[600px] space-y-3 text-sm leading-relaxed text-white/90 lg:text-[16px] lg:leading-[1.7]"
+              >
+                {d.bodyText
+                  .split('\n')
+                  .filter(Boolean)
+                  .map((para, i) => (
+                    <p key={i}>{para}</p>
+                  ))}
+              </motion.div>
+            )}
           </motion.div>
         </div>
       </div>
