@@ -17,14 +17,14 @@ const ROW_1 = [
     id: 'r1-2',
     rank: '#50',
     badge: 'Times B-School Ranking 2025',
-    logo: 'images/ranking/2.webp',
+    logo: 'images/ranking/50.webp',
     title: '50th All India | 14th South India',
   },
   {
     id: 'r1-3',
     rank: '#46',
     badge: 'IIRF 2025',
-    logo: 'images/ranking/4.webp',
+    logo: 'images/ranking/46.webp',
     title: '46th Best B-School in India',
   },
 ];
