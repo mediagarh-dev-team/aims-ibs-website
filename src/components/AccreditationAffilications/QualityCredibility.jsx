@@ -134,7 +134,7 @@ export default function QualityCredibility() {
                     className={`shrink-0 border px-4 py-2.5 text-sm font-medium transition-all duration-300 lg:px-5 lg:py-3 lg:text-[15px] ${
                       isActive
                         ? 'border-[#43358F] bg-[#43358F] text-white shadow-[0_8px_20px_rgba(67,53,143,0.3)]'
-                        : 'border-[#43358F]/70 bg-white text-black hover:-translate-y-0.5 hover:bg-[#EDEBFA]'
+                        : 'border-[#43358F]/70 bg-white text-black hover:bg-[#EDEBFA]'
                     }`}
                   >
                     {t.label}
