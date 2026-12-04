@@ -10,14 +10,14 @@ const nextConfig = {
   },
 
   // ── Upload body-size limits ───────────────────────────────────
-  // Next.js buffers request bodies through middleware with a default 10 MB
+  // Next.js buffers request bodies through the proxy with a default 10 MB
   // cap. Raising it here covers ALL routes; the upload routes are also
-  // excluded from the middleware matcher so the body is never buffered twice.
+  // excluded from the proxy matcher so the body is never buffered twice.
   experimental: {
-    // Allow up to 200 MB for large video uploads passing through middleware.
-    // (Upload routes are excluded from the middleware matcher, so this is
+    // Allow up to 200 MB for large video uploads passing through the proxy.
+    // (Upload routes are excluded from the proxy matcher, so this is
     //  mainly a safety net for other large requests.)
-    middlewareClientMaxBodySize: 200 * 1024 * 1024, // 200 MB in bytes
+    proxyClientMaxBodySize: 200 * 1024 * 1024, // 200 MB in bytes
   },
 
   images: {

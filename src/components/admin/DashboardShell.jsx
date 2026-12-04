@@ -190,17 +190,20 @@ function AccordionGroup({ group, pathname, onClose }) {
   const storageKey = group.storageKey || `sidebar_${group.label}_open`;
   const hasActive = groupHasActive(group, pathname);
 
-  // Init from localStorage; auto-open if a child is active
-  const [open, setOpen] = useState(() => {
-    if (typeof window === 'undefined') return hasActive;
+  // Always start with hasActive so SSR and initial client render agree.
+  // After hydration, reconcile with the stored preference.
+  const [open, setOpen] = useState(hasActive);
+
+  useEffect(() => {
+    // On mount: apply stored preference, but never close when a child is active
     try {
       const stored = localStorage.getItem(storageKey);
-      // If a child page is active, always open regardless of stored value
-      return hasActive || stored === 'true';
-    } catch {
-      return hasActive;
-    }
-  });
+      if (stored !== null) {
+        setOpen(hasActive || stored === 'true');
+      }
+    } catch {}
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Persist open state to localStorage whenever it changes
   useEffect(() => {

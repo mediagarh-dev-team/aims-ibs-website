@@ -20,6 +20,13 @@ export const PAGE_REGISTRY = [
     status: 'live',
   },
   {
+    slug: 'faculty',
+    title: 'Faculty',
+    description: 'Banner, core faculty members and international faculty.',
+    href: '/admin/pages/faculty',
+    status: 'live',
+  },
+  {
     slug: 'vision-mission',
     title: 'Vision & Mission',
     description: 'Institute vision, mission and values.',
