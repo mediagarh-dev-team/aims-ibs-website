@@ -21,12 +21,17 @@ const nextConfig = {
   },
 
   images: {
-    // Allow Next.js <Image> to serve Cloudinary-hosted images
+    // Allow Next.js <Image> to serve Cloudinary-hosted images and YouTube thumbnails
     remotePatterns: [
       {
         protocol: 'https',
         hostname: 'res.cloudinary.com',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'img.youtube.com',
+        pathname: '/vi/**',
       },
     ],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],

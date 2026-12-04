@@ -1,50 +1,36 @@
 /**
  * GET /api/admin/dashboard
  *
- * Returns aggregate stats for the admin dashboard.
+ * Returns basic content stats for the admin dashboard.
  * Protected — requires Bearer token.
  */
 
 import { connectDB } from '@/lib/mongodb';
-import Enquiry from '@/models/Enquiry';
-import PlacementRecord from '@/models/PlacementRecord';
+import mongoose from 'mongoose';
 import { withAuth } from '@/middleware/withAuth';
 import { successResponse, errorResponse } from '@/lib/apiResponse';
 
-export const GET = withAuth(async (req) => {
+export const GET = withAuth(async () => {
   try {
     await connectDB();
+    const db = mongoose.connection.db;
 
-    const [
-      totalEnquiries,
-      newEnquiries,
-      totalPlacements,
-      enquiriesByStatus,
-      placementsByBatch,
-    ] = await Promise.all([
-      Enquiry.countDocuments(),
-      Enquiry.countDocuments({ status: 'new' }),
-      PlacementRecord.countDocuments({ isActive: true }),
-
-      // Group enquiries by status
-      Enquiry.aggregate([
-        { $group: { _id: '$status', count: { $sum: 1 } } },
-      ]),
-
-      // Group placements by batch
-      PlacementRecord.aggregate([
-        { $match: { isActive: true } },
-        { $group: { _id: '$batch', count: { $sum: 1 } } },
-        { $sort: { _id: -1 } },
-      ]),
-    ]);
+    const [totalPages, homepageUpdated, facultyUpdated, familyUpdated] =
+      await Promise.all([
+        // Count distinct managed page documents
+        db.collection('homepages').countDocuments(),
+        db.collection('homepages').findOne({}, { projection: { updatedAt: 1 } }),
+        db.collection('facultypages').findOne({ _key: 'faculty' }, { projection: { updatedAt: 1 } }),
+        db.collection('aimsibsfamilypages').findOne({}, { projection: { updatedAt: 1 } }),
+      ]);
 
     return successResponse({
-      totalEnquiries,
-      newEnquiries,
-      totalPlacements,
-      enquiriesByStatus,
-      placementsByBatch,
+      totalPages,
+      lastUpdated: {
+        home: homepageUpdated?.updatedAt ?? null,
+        faculty: facultyUpdated?.updatedAt ?? null,
+        family: familyUpdated?.updatedAt ?? null,
+      },
     });
   } catch (err) {
     console.error('[GET /api/admin/dashboard]', err);
