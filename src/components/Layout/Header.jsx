@@ -63,6 +63,11 @@ const NAV_LINKS = [
       },
     ],
   },
+  {
+    label: 'Industry/Corporate Exposure',
+    href: '',
+    children: [{ label: 'Corporate Connect Series', href: '/corporate-connect-series' }],
+  },
   { label: 'Faculty', href: '/faculty' },
   {
     label: 'Student Life',
@@ -131,7 +136,7 @@ export default function Header() {
       </div>
 
       <header className="sticky top-0 z-50 border-b bg-white">
-        <div className="custom-container flex h-[58px] items-center justify-between lg:h-[76px]">
+        <div className="max-w-[1400px] mx-auto px-[16px] flex h-[58px] items-center justify-between lg:h-[76px]">
           <Link href="/" className="shrink-0" onClick={closeMenu}>
             <Image
               src="/images/logo.svg"

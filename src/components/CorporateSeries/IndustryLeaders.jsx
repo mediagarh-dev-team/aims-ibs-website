@@ -197,7 +197,7 @@ export default function IndustryLeaders() {
                 <div className="flex min-w-0 flex-1 flex-col justify-center px-4 py-5 sm:px-6 lg:px-[33px] lg:py-8">
                   <motion.h3
                     variants={fadeUp}
-                    className="text-lg font-light italic leading-snug text-black transition-colors duration-300 group-hover:text-[#43358F] lg:text-xl xl:text-2xl"
+                    className="text-lg font-light italic leading-snug text-black transition-colors duration-300 group-hover:text-[#43358F] lg:text-xl xl:text-[24px]"
                   >
                     {l.name}
                   </motion.h3>
@@ -206,18 +206,18 @@ export default function IndustryLeaders() {
 
                   <motion.p
                     variants={fadeUp}
-                    className="mt-3 text-[13px] font-bold leading-snug text-[#43358F] lg:mt-4 lg:text-sm"
+                    className="mt-3 text-[13px] font-bold leading-snug text-[#43358F] lg:mt-4 lg:text-[15px]"
                   >
                     {l.session}
                   </motion.p>
 
                   <motion.p
                     variants={fadeUp}
-                    className="mt-2 text-[9px] font-bold uppercase tracking-wider text-brand-orange lg:mt-3 lg:text-[10px]"
+                    className="mt-2 text-[9px] font-bold uppercase tracking-wider text-brand-orange lg:mt-3 lg:text-[11px]"
                   >
                     Area of interest
                   </motion.p>
-                  <motion.p variants={fadeUp} className="mt-1 text-xs leading-snug text-black/80 lg:text-[13px]">
+                  <motion.p variants={fadeUp} className="mt-1 text-xs leading-snug text-black/80 lg:text-[14px]">
                     {l.area}
                   </motion.p>
                 </div>
