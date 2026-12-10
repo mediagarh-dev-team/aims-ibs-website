@@ -1,8 +1,8 @@
 <svg width="220" height="413" viewBox="0 0 220 413" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g clip-path="url(#clip0_3851_1324)">
+<g clipPath="url(#clip0_3851_1324)">
 <rect width="413" height="220" transform="matrix(0 -1 1 0 0 413)" fill="#43358F"/>
 <rect width="413" height="220" transform="matrix(0 -1 -1 0 220 413)" fill="url(#pattern0_3851_1324)"/>
-<g clip-path="url(#clip1_3851_1324)">
+<g clipPath="url(#clip1_3851_1324)">
 <rect x="-16" y="-24" width="340" height="442" rx="4" fill="url(#paint0_linear_3851_1324)"/>
 <g filter="url(#filter0_f_3851_1324)">
 <circle cx="44" cy="56" r="130" fill="#A030D4" fill-opacity="0.55"/>

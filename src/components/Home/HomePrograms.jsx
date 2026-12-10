@@ -141,8 +141,8 @@ export default function HomePrograms({ cmsData }) {
       {/* Blue background */}
       <div
         aria-hidden="true"
-        className={`absolute inset-0 -z-10 bg-[#3F2E8F] bg-[url('/images/home/course-bg-image.webp')] bg-cover bg-top will-change-[clip-path] ${
-          inView ? 'transition-[clip-path] duration-[1400ms] ease-out motion-reduce:transition-none' : ''
+        className={`absolute inset-0 -z-10 bg-[#3F2E8F] bg-[url('/images/home/course-bg-image.webp')] bg-cover bg-top will-change-[clipPath] ${
+          inView ? 'transition-[clipPath] duration-[1400ms] ease-out motion-reduce:transition-none' : ''
         }`}
         style={{ clipPath }}
       />

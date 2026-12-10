@@ -72,7 +72,7 @@ export default function MediaCoverage() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.9, ease }}
-        className="pointer-events-none absolute right-0 top-0 size-[50px] bg-[#9B8AF0] [clip-path:polygon(0_0,100%_0,100%_100%,50%_100%,50%_50%,0_50%)] md:size-[70px] lg:size-[99px]"
+        className="pointer-events-none absolute right-0 top-0 size-[50px] bg-[#9B8AF0] [clipPath:polygon(0_0,100%_0,100%_100%,50%_100%,50%_50%,0_50%)] md:size-[70px] lg:size-[99px]"
       />
 
       {/* Bottom-left pink square */}
