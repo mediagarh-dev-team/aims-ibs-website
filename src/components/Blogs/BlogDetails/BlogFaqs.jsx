@@ -1,19 +1,9 @@
+'use client';
+
 import { useState } from 'react';
 import { Minus, Plus } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { fadeUp, stagger, viewport } from '@/_lib/motion';
-
-/* ---------- JSON data ---------- */
-const FAQS = [
-  {
-    q: 'What are the five key elements of a successful startup marketing strategy?',
-    a: 'A startup marketing strategy needs a defined customer, a clear offer, measurable goals and budget, suitable channels, and a process for reviewing results.',
-  },
-  {
-    q: 'What is the difference between a marketing strategy and a marketing plan for a startup?',
-    a: 'Add your answer here.',
-  },
-];
 
 /* ---------- Animations ---------- */
 const ease = 'easeOut';
@@ -25,8 +15,10 @@ const boxesIn = {
   visible: { opacity: 1, x: 0, transition: { duration: 0.9, ease } },
 };
 
-export default function BlogFaqs() {
+export default function BlogFaqs({ faqs = [] }) {
   const [open, setOpen] = useState(0);
+
+  if (faqs.length === 0) return null;
 
   return (
     <motion.section
@@ -37,7 +29,7 @@ export default function BlogFaqs() {
       className="bg-white py-12 lg:py-[72px]"
     >
       <div className="custom-container relative">
-        {/* Top-right 3x3 boxes (add faq-boxes.webp) */}
+        {/* Top-right 3x3 boxes */}
         <motion.div
           aria-hidden="true"
           variants={boxesIn}
@@ -49,10 +41,10 @@ export default function BlogFaqs() {
         </motion.h2>
 
         <motion.ul variants={listStagger} className="mt-6 lg:mt-[38px]">
-          {FAQS.map((f, i) => {
+          {faqs.map((f, i) => {
             const isOpen = open === i;
             return (
-              <motion.li key={f.q} variants={fadeUp}>
+              <motion.li key={i} variants={fadeUp}>
                 <div
                   className={`transition-colors duration-300 ${
                     isOpen ? '' : 'border-b border-[#9ED8BE] bg-[#F3FCF7] hover:bg-[#E3F7EC]'

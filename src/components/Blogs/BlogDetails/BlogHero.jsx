@@ -4,14 +4,12 @@ import { ArrowLeft } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { fadeRight, fadeUp, stagger } from '@/_lib/motion';
 
-const DEFAULT_POST = {
-  category: 'Uncategorized',
-  date: 'November 17, 2026',
-  iso: '2026-11-17',
-  readTime: '6 minutes',
-  title: '5 Tips to Create a Successful Marketing Strategy for you Startup',
-  cover: 'images/blogs/recent-blog-img-1.webp',
-};
+/* ---------- Image resolver ---------- */
+function resolveImg(url) {
+  if (!url) return null;
+  if (url.startsWith('http')) return url;
+  return `/${url.replace(/^\//, '')}`;
+}
 
 const ease = 'easeOut';
 const heroStagger = stagger(0.12);
@@ -25,7 +23,15 @@ const stairIn = {
   visible: { opacity: 1, x: 0, y: 0, transition: { duration: 1, ease, delay: 0.4 } },
 };
 
-export default function BlogHero({ post = DEFAULT_POST }) {
+export default function BlogHero({ post }) {
+  if (!post) return null;
+
+  const coverImg = resolveImg(post.coverImage?.url);
+  const category = post.categories?.[0]?.name || 'General';
+  const dateStr = post.publishedAt
+    ? new Date(post.publishedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
+    : '';
+
   return (
     <motion.section
       variants={heroStagger}
@@ -33,14 +39,14 @@ export default function BlogHero({ post = DEFAULT_POST }) {
       animate="visible"
       className="relative overflow-hidden bg-[#BDB0F2]"
     >
-      {/* Background image (add blog-hero-bg.webp) */}
+      {/* Background image */}
       <motion.div
         aria-hidden="true"
         variants={bgZoom}
         className="absolute inset-0 bg-[url('/images/blogs/blog-detail-bg-hero.svg')] bg-cover bg-center"
       />
 
-      {/* Bottom-right red shape (add blog-hero-shap.webp) */}
+      {/* Bottom-right red shape */}
       <motion.div
         aria-hidden="true"
         variants={stairIn}
@@ -63,16 +69,18 @@ export default function BlogHero({ post = DEFAULT_POST }) {
           <div>
             <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <span className="bg-[#43358F] px-3 py-1.5 text-[10px] font-medium uppercase tracking-wide text-white lg:text-[11px]">
-                {post.category}
+                {category}
               </span>
               <span className="flex items-center gap-1.5 text-xs text-black/80 lg:text-[13px]">
                 <span className="size-1.5 bg-[#43358F]" />
-                <time dateTime={post.iso}>{post.date}</time>
+                <time dateTime={post.publishedAt}>{dateStr}</time>
               </span>
-              <span className="flex items-center gap-1.5 text-xs text-black/80 lg:text-[13px]">
-                <span className="size-1.5 bg-[#43358F]" />
-                {post.readTime}
-              </span>
+              {post.readTime && (
+                <span className="flex items-center gap-1.5 text-xs text-black/80 lg:text-[13px]">
+                  <span className="size-1.5 bg-[#43358F]" />
+                  {post.readTime}
+                </span>
+              )}
             </motion.div>
 
             <motion.h1
@@ -88,16 +96,20 @@ export default function BlogHero({ post = DEFAULT_POST }) {
             variants={fadeRight}
             className="group relative mx-auto aspect-[366/396] w-full max-w-[593px] overflow-hidden lg:mx-0"
           >
-            <Image
-              src={process.env.IMG_PATH + post.cover}
-              alt={post.title}
-              fill
-              priority
-              sizes="(min-width: 1024px) 593px, 100vw"
-              quality={100}
-              unoptimized
-              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-            />
+            {coverImg ? (
+              <Image
+                src={coverImg}
+                alt={post.title}
+                fill
+                priority
+                sizes="(min-width: 1024px) 593px, 100vw"
+                quality={100}
+                unoptimized
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+            ) : (
+              <div className="h-full w-full bg-[#BDB0F2]" />
+            )}
           </motion.div>
         </div>
       </div>

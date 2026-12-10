@@ -4,40 +4,12 @@ import { Bookmark } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { fadeLeft, fadeRight, fadeUp, stagger, viewport } from '@/_lib/motion';
 
-/* ---------- JSON data: first = big card, next two = side cards ---------- */
-const POSTS = [
-  {
-    slug: '5-tips-to-create-a-successful-marketing-strategy-for-you-startup',
-    category: 'Community Building',
-    title: '5 Tips to Create a Successful Marketing Strategy for you Startup',
-    excerpt: 'A breakdown of the five tips that can help you build a successful startup marketing strategy',
-    date: 'November 17, 2026',
-    iso: '2026-11-17',
-    author: 'Team AIMS IBS',
-    img: 'images/blogs/recent-blog-img-1.webp',
-  },
-  {
-    slug: 'gap-year-before-college-pros-cons-and-better-alternatives',
-    category: 'Community Building',
-    title: 'Gap Year Before College: Pros, Cons and Better Alternatives',
-    excerpt: 'An analysis of the benefits and trade-offs of a gap year program, along with ways to plan a',
-    date: 'October 27, 2026',
-    iso: '2026-10-27',
-    author: 'Team AIMS IBS',
-    img: 'images/blogs/recent-blog-img-2.webp',
-  },
-  {
-    slug: 'is-entrepreneurship-right-for-you-advantages-and-challenges',
-    category: 'Community Building',
-    title: 'Is Entrepreneurship Right for You? Advantages and Challenges',
-    excerpt: 'Understand the benefits, risks and skills involved before deciding whether',
-    date: 'October 27, 2026',
-    iso: '2026-10-27',
-    author: 'Team AIMS IBS',
-    img: 'images/blogs/recent-blog-img-3.webp',
-  },
-];
-const [featured, ...side] = POSTS;
+/* ---------- Image resolver ---------- */
+function resolveImg(url) {
+  if (!url) return null;
+  if (url.startsWith('http')) return url;
+  return `/${url.replace(/^\//, '')}`;
+}
 
 /* ---------- Animations ---------- */
 const ease = 'easeOut';
@@ -67,31 +39,48 @@ function Pill({ children }) {
 }
 
 function Meta({ post }) {
+  const logoSrc = resolveImg('images/logo.svg');
+  const dateStr = post.publishedAt
+    ? new Date(post.publishedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
+    : '';
+
   return (
     <div className="flex items-center justify-between gap-3">
       <div className="flex items-center gap-2.5">
         <span className="relative size-7 shrink-0 overflow-hidden rounded-full p-1 bg-white lg:size-8">
-          <Image
-            src={process.env.IMG_PATH + 'images/logo.svg'}
-            alt=""
-            aria-hidden="true"
-            fill
-            sizes="30px"
-            quality={100}
-            unoptimized
-            className="object-contain"
-          />
+          {logoSrc ? (
+            <Image
+              src={logoSrc}
+              alt=""
+              aria-hidden="true"
+              fill
+              sizes="30px"
+              quality={100}
+              unoptimized
+              className="object-contain"
+            />
+          ) : (
+            <div className="h-full w-full bg-[#43358F]/20 rounded-full" />
+          )}
         </span>
         <span className="text-xs text-white lg:text-[13px]">{post.author}</span>
       </div>
-      <time dateTime={post.iso} className="text-[10px] uppercase tracking-wide text-white/70 lg:text-xs">
-        {post.date}
+      <time dateTime={post.publishedAt} className="text-[10px] uppercase tracking-wide text-white/70 lg:text-xs">
+        {dateStr}
       </time>
     </div>
   );
 }
 
-export default function RecentBlogs() {
+export default function RecentBlogs({ blogs = [] }) {
+  if (blogs.length === 0) return null;
+
+  const featured = blogs[0];
+  const side = blogs.slice(1, 3);
+
+  const featuredImg = resolveImg(featured.coverImage?.url);
+  const featuredCategory = featured.categories?.[0]?.name || 'General';
+
   return (
     <motion.section
       variants={sectionStagger}
@@ -100,7 +89,7 @@ export default function RecentBlogs() {
       viewport={{ once: true, amount: 0.15 }}
       className="relative overflow-hidden bg-[#43358F] bg-[url('/images/about-us/recent-blog-img.svg')] bg-cover bg-center py-14 lg:pb-[88px] lg:pt-[100px]"
     >
-      {/* Top-right shape image (add recent-blogs-shap.webp) */}
+      {/* Top-right shape image */}
       <motion.div
         initial="hidden"
         whileInView="visible"
@@ -167,19 +156,23 @@ export default function RecentBlogs() {
           {/* Big card */}
           <motion.article variants={fadeLeft} className="group relative">
             <div className="relative aspect-[654/370] overflow-hidden">
-              <Image
-                src={process.env.IMG_PATH + featured.img}
-                alt={featured.title}
-                fill
-                sizes="(min-width: 1024px) 654px, 100vw"
-                quality={100}
-                unoptimized
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-              />
+              {featuredImg ? (
+                <Image
+                  src={featuredImg}
+                  alt={featured.title}
+                  fill
+                  sizes="(min-width: 1024px) 654px, 100vw"
+                  quality={100}
+                  unoptimized
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                />
+              ) : (
+                <div className="h-full w-full bg-[#43358F]/20" />
+              )}
             </div>
 
             <div className="mt-5 lg:mt-2">
-              <Pill>{featured.category}</Pill>
+              <Pill>{featuredCategory}</Pill>
             </div>
 
             <h3 className="mt-3 text-xl font-semibold leading-snug text-white transition-colors duration-300 group-hover:text-[#C9BEFA] lg:mt-4 lg:text-[26px]">
@@ -197,46 +190,54 @@ export default function RecentBlogs() {
 
           {/* Two side cards */}
           <motion.div variants={sideStagger} className="flex flex-col gap-8 lg:gap-[38px]">
-            {side.map((post) => (
-              <motion.article
-                key={post.slug}
-                variants={fadeRight}
-                className="group relative flex flex-col gap-4 sm:flex-row sm:gap-6 lg:gap-[20px]"
-              >
-                <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden sm:aspect-[224/264] sm:w-[41%]">
-                  <Image
-                    src={process.env.IMG_PATH + post.img}
-                    alt={post.title}
-                    fill
-                    sizes="(min-width: 1024px) 224px, (min-width: 640px) 40vw, 100vw"
-                    quality={100}
-                    unoptimized
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-                  />
-                </div>
-
-                <div className="flex min-w-0 flex-1 flex-col">
-                  <div>
-                    <Pill>{post.category}</Pill>
+            {side.map((post) => {
+              const img = resolveImg(post.coverImage?.url);
+              const category = post.categories?.[0]?.name || 'General';
+              return (
+                <motion.article
+                  key={post.slug}
+                  variants={fadeRight}
+                  className="group relative flex flex-col gap-4 sm:flex-row sm:gap-6 lg:gap-[20px]"
+                >
+                  <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden sm:aspect-[224/264] sm:w-[41%]">
+                    {img ? (
+                      <Image
+                        src={img}
+                        alt={post.title}
+                        fill
+                        sizes="(min-width: 1024px) 224px, (min-width: 640px) 40vw, 100vw"
+                        quality={100}
+                        unoptimized
+                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                      />
+                    ) : (
+                      <div className="h-full w-full bg-[#43358F]/20" />
+                    )}
                   </div>
 
-                  <h3 className="mt-3 text-lg font-semibold leading-snug text-white transition-colors duration-300 group-hover:text-[#C9BEFA] lg:text-[24px]">
-                    <Link href={`/blog/${post.slug}`} className="after:absolute after:inset-0">
-                      {post.title}
-                    </Link>
-                  </h3>
+                  <div className="flex min-w-0 flex-1 flex-col">
+                    <div>
+                      <Pill>{category}</Pill>
+                    </div>
 
-                  <p className="mt-2 text-sm leading-relaxed text-white/80 lg:text-[14px]">{post.excerpt}</p>
+                    <h3 className="mt-3 text-lg font-semibold leading-snug text-white transition-colors duration-300 group-hover:text-[#C9BEFA] lg:text-[24px]">
+                      <Link href={`/blog/${post.slug}`} className="after:absolute after:inset-0">
+                        {post.title}
+                      </Link>
+                    </h3>
 
-                  <div className="mt-auto pt-4">
-                    <span className="block h-px bg-brand-orange" />
-                    <div className="mt-4">
-                      <Meta post={post} />
+                    <p className="mt-2 text-sm leading-relaxed text-white/80 lg:text-[14px]">{post.excerpt}</p>
+
+                    <div className="mt-auto pt-4">
+                      <span className="block h-px bg-brand-orange" />
+                      <div className="mt-4">
+                        <Meta post={post} />
+                      </div>
                     </div>
                   </div>
-                </div>
-              </motion.article>
-            ))}
+                </motion.article>
+              );
+            })}
           </motion.div>
         </div>
       </div>

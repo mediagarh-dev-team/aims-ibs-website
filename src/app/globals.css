@@ -1,14 +1,13 @@
-@import "swiper/css/pagination";
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "swiper/css";
+@import 'swiper/css/pagination';
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'swiper/css';
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --font-sans: var(--font-ibm-plex-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-general-sans:
-    var(--font-general-sans-loaded), ui-sans-serif, system-ui, sans-serif;
+  --font-general-sans: var(--font-general-sans-loaded), ui-sans-serif, system-ui, sans-serif;
   --color-brand-orange: #f04b1d;
   --color-brand-black: #090909;
   --color-brand-purple: #43358f;
@@ -106,11 +105,7 @@ button {
 
 @media (min-width: 768px) {
   .custom-certificate {
-    background: linear-gradient(
-      270deg,
-      #d7cee3 0%,
-      rgba(227, 206, 217, 0.5) 100%
-    );
+    background: linear-gradient(270deg, #d7cee3 0%, rgba(227, 206, 217, 0.5) 100%);
   }
 }
 
@@ -118,4 +113,166 @@ button {
   .custom-certificate {
     background: #ebe1ea;
   }
+}
+
+/* ── Blog content box ─────────────────────────────────────────── */
+.blog-content-box {
+  color: #111;
+  line-height: 1.8;
+  font-size: 15px;
+}
+.blog-content-box h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.2;
+  color: #090909;
+}
+.blog-content-box h2 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+  color: #090909;
+}
+.blog-content-box h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: #090909;
+}
+.blog-content-box h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: #090909;
+}
+.blog-content-box p {
+  margin-bottom: 1rem;
+}
+.blog-content-box a {
+  color: #f04b1d;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.blog-content-box a:hover {
+  color: #d63f14;
+}
+.blog-content-box strong {
+  font-weight: 700;
+}
+.blog-content-box em {
+  font-style: italic;
+}
+.blog-content-box ul {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 1rem;
+}
+.blog-content-box ul li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+.blog-content-box ul li::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: #090909;
+  flex-shrink: 0;
+  margin-top: 0.65em;
+}
+.blog-content-box ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+.blog-content-box ol li {
+  margin-bottom: 0.5rem;
+}
+.blog-content-box blockquote {
+  border-left: 4px solid #43358f;
+  padding-left: 1rem;
+  color: #555;
+  font-style: italic;
+  margin: 1.5rem 0;
+}
+.blog-content-box img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  margin: 1.5rem 0;
+}
+.blog-content-box figure {
+  margin: 1.5rem 0;
+}
+.blog-content-box figcaption {
+  font-size: 0.8rem;
+  color: #888;
+  text-align: center;
+  margin-top: 0.4rem;
+}
+.blog-content-box pre {
+  background: #f4f4f8;
+  border-radius: 6px;
+  padding: 1rem;
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+.blog-content-box code {
+  font-family: monospace;
+  font-size: 0.875rem;
+  background: #f4f4f8;
+  padding: 0.1em 0.4em;
+  border-radius: 3px;
+}
+.blog-content-box pre code {
+  background: none;
+  padding: 0;
+}
+.blog-content-box hr {
+  border: none;
+  border-top: 1px solid #e5e5e5;
+  margin: 2rem 0;
+}
+
+/* Tables — responsive with horizontal scroll */
+.blog-content-box table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  min-width: 400px;
+  font-size: 0.875rem;
+}
+.blog-content-box .tableWrapper,
+.blog-content-box .table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid #e5e5e5;
+  margin: 1.5rem 0;
+}
+.blog-content-box table th {
+  background: #43358f;
+  color: #fff;
+  font-weight: 600;
+  padding: 0.6rem 1rem;
+  text-align: left;
+  white-space: nowrap;
+}
+.blog-content-box table td {
+  border: 1px solid #e5e5e5;
+  padding: 0.6rem 1rem;
+  vertical-align: top;
+}
+.blog-content-box table tr:nth-child(even) td {
+  background: #f8f7ff;
+}
+.blog-content-box table tr:hover td {
+  background: #edebfa;
 }

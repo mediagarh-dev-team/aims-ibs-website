@@ -4,7 +4,12 @@ import React from 'react';
 import RecentBlogs from './RecentBlogs';
 import AllBlogs from './AllBlogs';
 
-export default function MainBlogListing() {
+export default function MainBlogListing({
+  recentBlogs = [],
+  initialBlogs = [],
+  initialCategories = [],
+  initialTotal = 0,
+}) {
   return (
     <>
       <CommonBanner
@@ -18,8 +23,8 @@ export default function MainBlogListing() {
           { label: 'Download Handbook', href: '/handbook.pdf', variant: 'outline', icon: 'download', download: true },
         ]}
       />
-      <RecentBlogs />
-      <AllBlogs />
+      {recentBlogs.length > 0 && <RecentBlogs blogs={recentBlogs} />}
+      <AllBlogs blogs={initialBlogs} categories={initialCategories} total={initialTotal} />
     </>
   );
 }
