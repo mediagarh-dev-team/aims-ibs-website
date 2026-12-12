@@ -1,10 +1,11 @@
-'use client';
+﻿'use client';
 
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { delay, motion } from 'framer-motion';
 import { fadeLeft, fadeUp, stagger, viewport } from '@/_lib/motion';
+import BottomLeftSquare from './BottomLeftSquare';
 
 const ease = 'easeOut';
 const sectionStagger = stagger(0.15);
@@ -46,11 +47,7 @@ export default function HelpSupport({ title, boldtxt, desc, buttntxt, btnaction 
       className="relative overflow-hidden bg-white py-14 lg:py-[94px]"
     >
       {/* Section bottom-left square */}
-      <motion.span
-        aria-hidden="true"
-        variants={squarePop}
-        className="absolute bottom-0 left-0 size-8 origin-bottom-left bg-[#F0668F] lg:size-[45px]"
-      />
+      <BottomLeftSquare color="bg-[#F0668F]" />
 
       <div className="custom-container">
         <motion.div variants={boxIn} className="relative">

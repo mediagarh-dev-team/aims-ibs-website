@@ -1,8 +1,9 @@
-'use client';
+﻿'use client';
 import React from 'react';
 import CommonBanner from '../Common/CommonBanner';
 import { motion } from 'framer-motion';
 import { fadeUp, stagger, viewport } from '@/_lib/motion';
+import BottomLeftSquare from '../Common/BottomLeftSquare';
 
 export default function RefundPolicy() {
   const POLICIES = [
@@ -91,14 +92,7 @@ export default function RefundPolicy() {
       />{' '}
       <section className="relative overflow-hidden bg-white py-12 lg:py-[90px]">
         {/* Bottom-left square */}
-        <motion.span
-          aria-hidden="true"
-          initial={{ opacity: 0, scale: 0 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, ease }}
-          className="absolute bottom-0 left-0 size-8 origin-bottom-left bg-[#F0668F] lg:size-[50px]"
-        />
+        <BottomLeftSquare color="bg-[#F0668F]" size="size-8 lg:size-[50px]" />
         <div className="custom-container">
           <div className="flex flex-col gap-6 lg:gap-16">
             {POLICIES.map((policy) => (

@@ -1,8 +1,9 @@
-'use client';
+﻿'use client';
 
 import Image from 'next/image';
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
 import { stagger, viewport } from '@/_lib/motion';
+import BottomLeftSquare from '../Common/BottomLeftSquare';
 
 const ease = 'easeOut';
 
@@ -108,11 +109,7 @@ export default function VisionMission() {
       />
 
       {/* Bottom-left pink square */}
-      <motion.span
-        aria-hidden="true"
-        variants={squarePop}
-        className="absolute bottom-0 left-0 size-8 origin-bottom-left bg-[#F0668F] lg:size-10"
-      />
+      <BottomLeftSquare color="bg-[#F0668F]" size="size-8 lg:size-10" />
 
       <div className="custom-container">
         <div className="relative">

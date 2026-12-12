@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { fadeLeft, fadeRight, fadeUp, stagger, viewport } from '@/_lib/motion';
+import BottomLeftSquare from '@/components/Common/BottomLeftSquare';
 import TopRightShape from '@/components/Common/TopRightShape';
 
 function resolveImg(url) {
@@ -84,11 +85,7 @@ export default function RecentBlogs({ blogs = [] }) {
       <TopRightShape color="bg-[#9080EE]" />
 
       {/* Bottom-left yellow square */}
-      <motion.span
-        aria-hidden="true"
-        variants={squarePop}
-        className="absolute bottom-0 left-0 size-7 origin-bottom-left bg-[#F5C400] lg:size-[34px]"
-      />
+      <BottomLeftSquare color="bg-[#F5C400]" size="size-7 lg:size-[34px]" />
 
       <div className="custom-container">
         <motion.h2 variants={fadeUp} className="text-3xl text-white sm:text-4xl lg:text-5xl lg:leading-tight">
@@ -218,4 +215,5 @@ export default function RecentBlogs({ blogs = [] }) {
     </motion.section>
   );
 }
+
 

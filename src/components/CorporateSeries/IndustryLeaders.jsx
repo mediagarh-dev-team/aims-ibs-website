@@ -1,9 +1,10 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { fadeUp, stagger } from '@/_lib/motion';
+import BottomLeftSquare from '../Common/BottomLeftSquare';
 
 /* ---------- JSON data ---------- */
 const LEADERS = [
@@ -145,14 +146,7 @@ export default function IndustryLeaders() {
       />
 
       {/* Bottom-left yellow square */}
-      <motion.span
-        aria-hidden="true"
-        initial={{ opacity: 0, scale: 0 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, ease }}
-        className="absolute bottom-0 left-0 size-8 origin-bottom-left bg-[#F5C400] lg:size-[45px]"
-      />
+      <BottomLeftSquare color="bg-[#F5C400]" />
 
       <div className="custom-container">
         <motion.h2

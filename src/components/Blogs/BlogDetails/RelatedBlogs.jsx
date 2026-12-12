@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { fadeUp, stagger, viewport } from '@/_lib/motion';
+import BottomLeftSquare from '@/components/Common/BottomLeftSquare';
 
 /* ---------- Image resolver ---------- */
 function resolveImg(url) {
@@ -56,11 +57,7 @@ export default function RelatedBlogs({ currentSlug }) {
       className="relative overflow-hidden bg-white bg-[url('/images/home/gird-bg-img.webp')] bg-cover bg-center py-12 lg:pb-[100px] lg:pt-[95px]"
     >
       {/* Bottom-left cyan square */}
-      <motion.span
-        aria-hidden="true"
-        variants={squarePop}
-        className="absolute bottom-0 left-0 size-8 origin-bottom-left bg-[#4CC3F0] lg:size-[51px]"
-      />
+      <BottomLeftSquare color="bg-[#4CC3F0]" size="size-8 lg:size-[51px]" />
 
       <div className="custom-container">
         <motion.div variants={fadeUp} className="flex flex-wrap items-center justify-between gap-4">

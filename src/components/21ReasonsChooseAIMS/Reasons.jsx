@@ -1,6 +1,7 @@
-import Image from 'next/image';
+﻿import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { fadeUp, stagger } from '@/_lib/motion';
+import BottomLeftSquare from '../Common/BottomLeftSquare';
 
 /* ---------- JSON data: 21 reasons ---------- */
 const REASONS = [
@@ -75,14 +76,7 @@ export default function Reasons() {
       />
 
       {/* Bottom-left pink square */}
-      <motion.span
-        aria-hidden="true"
-        initial={{ opacity: 0, scale: 0 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, ease }}
-        className="absolute bottom-0 left-0 size-8 origin-bottom-left bg-[#F0668F] lg:size-[45px]"
-      />
+      <BottomLeftSquare color="bg-[#F0668F]" />
 
       <div className="custom-container relative">
         {/* Heading + thin line */}

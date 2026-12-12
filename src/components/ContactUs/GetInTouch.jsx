@@ -1,5 +1,6 @@
 ﻿import { ArrowUpRight, Mail, Smartphone } from 'lucide-react';
 import { motion } from 'framer-motion';
+import BottomLeftSquare from '@/components/Common/BottomLeftSquare';
 import TopRightShape from '@/components/Common/TopRightShape';
 import { fadeLeft, fadeRight, fadeUp, stagger } from '@/_lib/motion';
 
@@ -79,11 +80,7 @@ export default function GetInTouch({ form = null }) {
     >
       {/* Top-right L-shape */}
       <TopRightShape color="bg-[#9080EE]" />
-      <motion.span
-        aria-hidden="true"
-        variants={squarePop}
-        className="absolute bottom-0 left-0 size-8 origin-bottom-left bg-[#F5C400] lg:size-[50px]"
-      />
+      <BottomLeftSquare color="bg-[#F5C400]" size="size-8 lg:size-[50px]" />
 
       <div className="custom-container">
         {/* Heading + 3x3 boxes image */}
@@ -213,4 +210,5 @@ export default function GetInTouch({ form = null }) {
     </motion.section>
   );
 }
+
 

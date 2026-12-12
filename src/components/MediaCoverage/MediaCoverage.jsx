@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { Play } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { fadeLeft, fadeUp } from '@/_lib/motion';
+import BottomLeftSquare from '@/components/Common/BottomLeftSquare';
 import TopRightShape from '@/components/Common/TopRightShape';
 import VideoModal, { getYouTubeId } from '../Modals/VideoModal';
 
@@ -72,14 +73,7 @@ export default function MediaCoverage() {
       <TopRightShape color="bg-[#9080EE]" />
 
       {/* Bottom-left pink square */}
-      <motion.span
-        aria-hidden="true"
-        initial={{ opacity: 0, scale: 0 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, ease }}
-        className="absolute bottom-0 left-0 size-8 origin-bottom-left bg-[#F0668F] lg:size-[49px]"
-      />
+      <BottomLeftSquare color="bg-[#F0668F]" size="size-8 lg:size-[49px]" />
 
       <div className="custom-container">
         <ul>
@@ -174,4 +168,5 @@ export default function MediaCoverage() {
     </section>
   );
 }
+
 

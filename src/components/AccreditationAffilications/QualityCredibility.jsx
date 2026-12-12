@@ -1,8 +1,9 @@
-import { useState, useRef } from 'react';
+﻿import { useState, useRef } from 'react';
 import Image from 'next/image';
 import { AlignLeft, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { fadeUp, stagger } from '@/_lib/motion';
+import BottomLeftSquare from '../Common/BottomLeftSquare';
 
 /* ---------- JSON data ---------- */
 // Tabs and their counts are built from `category` automatically.
@@ -85,14 +86,7 @@ export default function QualityCredibility() {
   return (
     <section className="relative overflow-hidden bg-white py-12 lg:pb-[100px] lg:pt-[100px]">
       {/* Bottom-left cyan square */}
-      <motion.span
-        aria-hidden="true"
-        initial={{ opacity: 0, scale: 0 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, ease }}
-        className="absolute bottom-0 left-0 size-8 origin-bottom-left bg-[#0EA5E9] lg:size-[50px]"
-      />
+      <BottomLeftSquare color="bg-[#0EA5E9]" size="size-8 lg:size-[50px]" />
 
       <div className="custom-container">
         {/* Heading, text and tabs */}

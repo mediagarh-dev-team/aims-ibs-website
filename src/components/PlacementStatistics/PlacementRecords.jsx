@@ -1,6 +1,7 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { fadeUp, stagger } from '@/_lib/motion';
+import BottomLeftSquare from '../Common/BottomLeftSquare';
 
 /* ---------- JSON data ---------- */
 // Add the remaining records (the design shows 45 in the first batch).
@@ -403,11 +404,7 @@ export default function PlacementRecords() {
       />
 
       {/* Bottom-left yellow square */}
-      <motion.span
-        aria-hidden="true"
-        variants={squarePop}
-        className="absolute bottom-0 left-0 size-8 origin-bottom-left bg-[#F5C400] lg:size-[45px]"
-      />
+      <BottomLeftSquare color="bg-[#F5C400]" />
 
       {/* Small pastel squares (only on very wide screens, where there is room) */}
       <span aria-hidden="true" className="absolute left-[6.4%] top-[16.5%] hidden size-[30px] bg-[#F8EFA6] 2xl:block" />

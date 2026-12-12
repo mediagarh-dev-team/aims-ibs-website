@@ -1,8 +1,9 @@
-'use client';
+﻿'use client';
 
 import { motion } from 'framer-motion';
 import { fadeUp, stagger, viewport } from '@/_lib/motion';
 import CountUp from './CountUp';
+import BottomLeftSquare from '../Common/BottomLeftSquare';
 
 /* ---------- JSON data (values add up to 100) ---------- */
 // tier: xl (15%+), lg (9–11%), md (5%), sm (2–4%) | layout: top (default), bottom, row
@@ -108,11 +109,7 @@ export default function SectorPlacements() {
       />
 
       {/* Bottom-left yellow square */}
-      <motion.span
-        aria-hidden="true"
-        variants={squarePop}
-        className="absolute bottom-0 left-0 z-10 size-8 origin-bottom-left bg-[#F5C400] lg:size-[38px]"
-      />
+      <BottomLeftSquare color="bg-[#F5C400]" size="size-8 lg:size-[38px]" zIndex="z-10" />
 
       <div className="custom-container relative z-10">
         {/* Top-right 3x3 boxes (add sector-boxes.webp) */}

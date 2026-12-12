@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { fadeUp, stagger } from '@/_lib/motion';
 import TopRightShape from '../Common/TopRightShape';
+import BottomLeftSquare from '../Common/BottomLeftSquare';
 
 /* ---------- JSON data ---------- */
 const INTRO =
@@ -76,14 +77,7 @@ export default function ClubsCommittees() {
       <TopRightShape color="bg-[#F04B1D]" />
 
       {/* Bottom-left square */}
-      <motion.span
-        aria-hidden="true"
-        initial={{ opacity: 0, scale: 0 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, ease }}
-        className="absolute bottom-0 left-0 size-8 origin-bottom-left bg-[#2EC4F3] lg:size-[49px]"
-      />
+      <BottomLeftSquare color="bg-[#2EC4F3]" size="size-8 lg:size-[49px]" />
 
       <div className="custom-container">
         {/* Heading + intro */}
