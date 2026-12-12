@@ -1,17 +1,18 @@
-"use client";
+'use client';
 
-import { motion } from "framer-motion";
+import { motion } from 'framer-motion';
+import TopRightShape from '../Common/TopRightShape';
 
 const items = [
   {
-    short: "LOA",
-    title: "Letter of Approval (LOA)",
-    text: "A Letter of Approval (LOA) is the formal authorization granted by AICTE (All India Council for Technical Education) confirming that AIMS IBS meets the regulatory standards to offer approved programs.",
+    short: 'LOA',
+    title: 'Letter of Approval (LOA)',
+    text: 'A Letter of Approval (LOA) is the formal authorization granted by AICTE (All India Council for Technical Education) confirming that AIMS IBS meets the regulatory standards to offer approved programs.',
   },
   {
-    short: "EoA",
-    title: "Extension of Approval (EoA)",
-    text: "An Extension of Approval (EoA) is a periodic reaffirmation by AICTE, extending that approval for subsequent academic years.",
+    short: 'EoA',
+    title: 'Extension of Approval (EoA)',
+    text: 'An Extension of Approval (EoA) is a periodic reaffirmation by AICTE, extending that approval for subsequent academic years.',
   },
 ];
 
@@ -22,48 +23,17 @@ const container = {
 
 const card = {
   hidden: { opacity: 0, x: 40 },
-  show: { opacity: 1, x: 0, transition: { duration: 0.6, ease: "easeOut" } },
+  show: { opacity: 1, x: 0, transition: { duration: 0.6, ease: 'easeOut' } },
 };
 
 const heading = {
   hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
-};
-const squareVariants = {
-  hidden: { opacity: 0, scale: 0 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: { duration: 0.45, ease: "backOut", delay: 0.3 },
-  },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
 };
 export default function LOAEOA() {
   return (
     <section className="relative bg-white  py-16 md:py-[120px]">
-      <motion.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 right-0 h-8 w-16 lg:h-[50px] lg:w-[100px]"
-      >
-        <motion.span
-          variants={squareVariants}
-          className="block h-full w-full origin-top-right bg-[#F04B1D]"
-        />
-      </motion.div>
-      <motion.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 right-0 h-16 w-8 lg:h-[148px] lg:w-[50px]"
-      >
-        <motion.span
-          variants={squareVariants}
-          className="block h-full w-full origin-top-right bg-[#F04B1D]"
-        />
-      </motion.div>
+      <TopRightShape color="bg-[#F04B1D]" size="lg" />
       <div className="custom-container grid grid-cols-1 items-start gap-[40px] md:grid-cols-[1fr_2fr] md:gap-[100px]">
         {/* Heading */}
         <motion.h2
@@ -101,7 +71,7 @@ export default function LOAEOA() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.8, delay: 0.3 }}
                   className="col-start-1 row-start-1 size-14 self-end justify-self-end bg-[#FFFFFF12] sm:size-[100px] group-hover:scale-125"
-                  style={{ translateX: "30%", translateY: "-15%" }}
+                  style={{ translateX: '30%', translateY: '-15%' }}
                 />
                 {/* label */}
                 <span className="col-start-1 row-start-1 place-self-center text-[24px] font-bold italic text-white md:text-[30px]">
@@ -113,12 +83,8 @@ export default function LOAEOA() {
 
               {/* Content */}
               <div className="flex flex-col justify-center gap-2 p-[18px] md:p-[30px]">
-                <h3 className="text-[18px] font-medium text-[#090909] md:text-[22px]">
-                  {item.title}
-                </h3>
-                <p className="text-[14px] text-[#0F0F0FD9] sm:text-[16px]">
-                  {item.text}
-                </p>
+                <h3 className="text-[18px] font-medium text-[#090909] md:text-[22px]">{item.title}</h3>
+                <p className="text-[14px] text-[#0F0F0FD9] sm:text-[16px]">{item.text}</p>
               </div>
             </motion.article>
           ))}
