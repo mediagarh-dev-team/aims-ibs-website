@@ -1,6 +1,7 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { fadeLeft, fadeRight, fadeUp, stagger, viewport } from '@/_lib/motion';
+import BottomLeftSquare from '../Common/BottomLeftSquare';
 
 /* ---------- JSON data ---------- */
 const ELIGIBILITY = [
@@ -263,14 +264,7 @@ export default function AdmissionSteps() {
       </div>
 
       {/* Bottom-left square */}
-      <motion.span
-        aria-hidden="true"
-        initial={{ opacity: 0, scale: 0 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, ease }}
-        className="absolute bottom-0 left-0 size-8 origin-bottom-left bg-[#F5C400] lg:size-10"
-      />
+      <BottomLeftSquare color="bg-[#F5C400]" size="size-8 lg:size-10" />
 
       <div className="custom-container">
         {/* Eligibility */}

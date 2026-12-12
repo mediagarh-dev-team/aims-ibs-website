@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import CommonBanner from "../Common/CommonBanner";
-import AICTEDoc from "./AICTEDoc";
-import LOAEOA from "./LOAEOA";
-import QuickLinks from "./QuickLinks";
+import CommonBanner from '../Common/CommonBanner';
+import AICTEDoc from './AICTEDoc';
+import LOAEOA from './LOAEOA';
+import QuickLinks from './QuickLinks';
 
 export default function MainLOAEOA() {
   return (

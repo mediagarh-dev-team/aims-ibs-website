@@ -1,10 +1,12 @@
-'use client';
+﻿'use client';
 
 import { useCallback, useState } from 'react';
 import Image from 'next/image';
 import { Play } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { fadeLeft, fadeUp } from '@/_lib/motion';
+import BottomLeftSquare from '@/components/Common/BottomLeftSquare';
+import TopRightShape from '@/components/Common/TopRightShape';
 import VideoModal, { getYouTubeId } from '../Modals/VideoModal';
 
 /* ---------- JSON data ---------- */
@@ -13,14 +15,14 @@ const VIDEOS = [
   {
     title: 'Celebrates Gandhi Jayanti by',
     highlight: 'Planting Trees',
-    desc: 'Dr. Venkatesh A. Arakeri, Principal of AIMS IBS College, said that the principles and ideals of Gandhiji should serve as a model for today’s generation, and in this regard, we are working to instill his values among students.',
+    desc: 'Dr. Venkatesh A. Arakeri, Principal of AIMS IBS College, said that the principles and ideals of Gandhiji should serve as a model for todayâ€™s generation, and in this regard, we are working to instill his values among students.',
     youtube: 'https://youtube.com/shorts/hodQTSnjwhw', // replace with your link
     thumb: '', // e.g. 'images/media/video-1.webp'
   },
   {
     title: 'Management',
     highlight: 'Fest 2025',
-    desc: 'AIMS IBS has been featured in Suryodaya 24 TV for successfully organizing the prestigious National Inter-College Management Event – LAKSHYA 2025.',
+    desc: 'AIMS IBS has been featured in Suryodaya 24 TV for successfully organizing the prestigious National Inter-College Management Event â€“ LAKSHYA 2025.',
     youtube: 'https://youtu.be/j3go9VtffJE', // replace with your link
     thumb: '', // e.g. 'images/media/video-2.webp'
   },
@@ -35,6 +37,7 @@ const ITEMS = VIDEOS.map((v) => {
       : '';
   return { ...v, id, thumbSrc };
 });
+
 
 /* ---------- Animations ---------- */
 const ease = 'easeOut';
@@ -66,24 +69,11 @@ export default function MediaCoverage() {
   return (
     <section className="relative overflow-hidden bg-white py-12 lg:py-[100px]">
       {/* Top-right lilac shape (made with CSS, no image needed) */}
-      <motion.div
-        aria-hidden="true"
-        initial={{ opacity: 0, y: -60 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.9, ease }}
-        className="pointer-events-none absolute right-0 top-0 size-[50px] bg-[#9B8AF0] [clipPath:polygon(0_0,100%_0,100%_100%,50%_100%,50%_50%,0_50%)] md:size-[70px] lg:size-[99px]"
-      />
+      {/* Top-right shape image */}
+      <TopRightShape color="bg-[#9080EE]" />
 
       {/* Bottom-left pink square */}
-      <motion.span
-        aria-hidden="true"
-        initial={{ opacity: 0, scale: 0 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, ease }}
-        className="absolute bottom-0 left-0 size-8 origin-bottom-left bg-[#F0668F] lg:size-[49px]"
-      />
+      <BottomLeftSquare color="bg-[#F0668F]" size="size-8 lg:size-[49px]" />
 
       <div className="custom-container">
         <ul>
@@ -178,3 +168,5 @@ export default function MediaCoverage() {
     </section>
   );
 }
+
+

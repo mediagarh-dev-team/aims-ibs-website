@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import Image from 'next/image';
@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { fadeUp, stagger } from '@/_lib/motion';
+import BottomLeftSquare from '@/components/Common/BottomLeftSquare';
 
 /* ---------- Image resolver ---------- */
 function resolveImg(url) {
@@ -88,14 +89,7 @@ export default function AllBlogs({ blogs = [], categories = [], total = 0 }) {
   return (
     <section id="all-blogs" className="relative scroll-mt-24 overflow-hidden bg-white py-12 lg:pb-[70px] lg:pt-[80px]">
       {/* Bottom-left pink square */}
-      <motion.span
-        aria-hidden="true"
-        initial={{ opacity: 0, scale: 0 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, ease }}
-        className="absolute bottom-0 left-0 size-7 origin-bottom-left bg-[#F0668F] lg:size-[38px]"
-      />
+      <BottomLeftSquare color="bg-[#F0668F]" size="size-7 lg:size-[38px]" />
 
       <div className="custom-container">
         <motion.div

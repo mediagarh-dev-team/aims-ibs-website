@@ -1,7 +1,8 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { fadeLeft, fadeUp, stagger, viewport } from '@/_lib/motion';
+import BottomLeftSquare from '../Common/BottomLeftSquare';
 
 const COURSES = ['MBA / PGPM', 'BBA', 'BCA', 'B.Com'];
 
@@ -74,11 +75,7 @@ export default function FeedbackForm() {
         className="pointer-events-none absolute bottom-[2%] left-[-6%] z-0 h-[200px] w-[250px] bg-[url('/images/about-us/transprent-cube-feedback.svg')] bg-contain bg-left-bottom bg-no-repeat md:h-[300px] md:w-[400px] lg:h-[421px] lg:w-[489px]"
       />
       {/* Bottom-left pink square */}
-      <motion.span
-        aria-hidden="true"
-        variants={squarePop}
-        className="absolute bottom-0 left-0 z-10 size-8 origin-bottom-left bg-[#F0668F] lg:size-[45px]"
-      />
+      <BottomLeftSquare color="bg-[#F0668F]" zIndex="z-10" />
 
       <div className="custom-container relative z-10">
         <div className="grid items-start gap-8 lg:grid-cols-[481fr_800fr] lg:gap-0">

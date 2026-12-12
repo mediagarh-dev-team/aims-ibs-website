@@ -1,10 +1,10 @@
-import Image from 'next/image';
+﻿import Image from 'next/image';
 import Link from 'next/link';
-import { Bookmark } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { fadeLeft, fadeRight, fadeUp, stagger, viewport } from '@/_lib/motion';
+import BottomLeftSquare from '@/components/Common/BottomLeftSquare';
+import TopRightShape from '@/components/Common/TopRightShape';
 
-/* ---------- Image resolver ---------- */
 function resolveImg(url) {
   if (!url) return null;
   if (url.startsWith('http')) return url;
@@ -16,14 +16,6 @@ const ease = 'easeOut';
 const sectionStagger = stagger(0.15);
 const sideStagger = stagger(0.2);
 
-const squareVariants = {
-  hidden: { opacity: 0, scale: 0 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: { duration: 0.45, ease: 'backOut', delay: 0.3 },
-  },
-};
 const squarePop = {
   hidden: { opacity: 0, scale: 0 },
   visible: { opacity: 1, scale: 1, transition: { duration: 0.5, ease, delay: 0.4 } },
@@ -89,32 +81,11 @@ export default function RecentBlogs({ blogs = [] }) {
       viewport={{ once: true, amount: 0.15 }}
       className="relative overflow-hidden bg-[#43358F] bg-[url('/images/about-us/recent-blog-img.svg')] bg-cover bg-center py-14 lg:pb-[88px] lg:pt-[100px]"
     >
-      {/* Top-right shape image */}
-      <motion.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 right-0 h-8 w-16 lg:h-[50px] lg:w-[100px]"
-      >
-        <motion.span variants={squareVariants} className="block h-full w-full origin-top-right bg-[#9080EE]" />
-      </motion.div>
-      <motion.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 right-0 h-16 w-8 lg:h-[100px] lg:w-[50px]"
-      >
-        <motion.span variants={squareVariants} className="block h-full w-full origin-top-right bg-[#9080EE]" />
-      </motion.div>
+      {/* Top-right L-shape */}
+      <TopRightShape color="bg-[#9080EE]" />
 
       {/* Bottom-left yellow square */}
-      <motion.span
-        aria-hidden="true"
-        variants={squarePop}
-        className="absolute bottom-0 left-0 size-7 origin-bottom-left bg-[#F5C400] lg:size-[34px]"
-      />
+      <BottomLeftSquare color="bg-[#F5C400]" size="size-7 lg:size-[34px]" />
 
       <div className="custom-container">
         <motion.h2 variants={fadeUp} className="text-3xl text-white sm:text-4xl lg:text-5xl lg:leading-tight">
@@ -244,3 +215,5 @@ export default function RecentBlogs({ blogs = [] }) {
     </motion.section>
   );
 }
+
+
