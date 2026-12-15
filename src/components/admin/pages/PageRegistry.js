@@ -13,6 +13,13 @@
 
 export const PAGE_REGISTRY = [
   {
+    slug: 'gallery',
+    title: 'Gallery',
+    description: 'Campus life gallery — categories and images.',
+    href: '/admin/pages/gallery',
+    status: 'live',
+  },
+  {
     slug: 'aims-ibs-family',
     title: 'AIMS IBS Family',
     description: 'Banner, welcome section and visionaries (leadership team).',

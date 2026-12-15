@@ -29,6 +29,12 @@ const DEFAULTS = {
     image: '/images/about-us/family-img.webp',
     path: '/aims-ibs-family',
   },
+  gallery: {
+    title: 'Gallery | Campus Life at AIMS IBS Bangalore',
+    description: 'Browse the AIMS IBS gallery — clubs, cultural festivals, sports, industrial visits, global exposure programs and campus life moments.',
+    keywords: 'AIMS IBS gallery, campus photos Bangalore, student life AIMS IBS, college events photos',
+    path: '/gallery',
+  },
   'accreditations-affiliations': {
     title: 'Accreditations & Affiliations | AIMS IBS',
     description: 'AIMS IBS is accredited by leading national and international bodies ensuring world-class management education in Bangalore.',
