@@ -267,9 +267,8 @@ export default function Header() {
                         type="button"
                         onClick={() => toggleSub(link.label)}
                         aria-expanded={isOpen}
-                        className={`flex w-full items-center justify-between py-3 text-xs font-semibold uppercase tracking-wide transition-colors ${
-                          isOpen ? 'text-brand-orange' : 'hover:text-brand-orange'
-                        }`}
+                        className={`flex w-full items-center justify-between py-3 text-xs font-semibold uppercase tracking-wide transition-colors ${isOpen ? 'text-brand-orange' : 'hover:text-brand-orange'
+                          }`}
                       >
                         {link.label}
                         <ChevronDown
@@ -278,9 +277,8 @@ export default function Header() {
                       </button>
 
                       <div
-                        className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${
-                          isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
-                        }`}
+                        className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+                          }`}
                       >
                         <div className="overflow-hidden">
                           <div className="pb-2">
