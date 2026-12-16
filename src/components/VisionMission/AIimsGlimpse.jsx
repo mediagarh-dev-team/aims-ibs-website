@@ -1,4 +1,4 @@
-﻿import Image from 'next/image';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { fadeLeft, fadeUp, stagger, viewport } from '@/_lib/motion';
 import TopRightShape from '@/components/Common/TopRightShape';

@@ -1,4 +1,4 @@
-﻿import { getSeoData } from '@/lib/getSeoData';
+import { getSeoData } from '@/lib/getSeoData';
 import MainAdmissionProcess from '@/components/AdmissionProcess/MainAdmissionProcess';
 
 export async function generateMetadata() {

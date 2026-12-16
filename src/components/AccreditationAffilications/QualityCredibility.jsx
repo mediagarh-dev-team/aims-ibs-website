@@ -1,4 +1,4 @@
-﻿import { useState, useRef } from 'react';
+import { useState, useRef } from 'react';
 import Image from 'next/image';
 import { AlignLeft, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';

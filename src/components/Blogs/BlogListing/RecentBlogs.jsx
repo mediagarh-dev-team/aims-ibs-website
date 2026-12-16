@@ -1,4 +1,4 @@
-﻿import Image from 'next/image';
+import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { fadeLeft, fadeRight, fadeUp, stagger, viewport } from '@/_lib/motion';

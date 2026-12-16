@@ -1,4 +1,4 @@
-﻿import { getSeoData } from '@/lib/getSeoData';
+import { getSeoData } from '@/lib/getSeoData';
 import MainLOAEOA from '@/components/LOAEOA/MainLOAEOA';
 
 export async function generateMetadata() {

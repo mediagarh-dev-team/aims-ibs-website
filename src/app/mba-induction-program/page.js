@@ -1,4 +1,4 @@
-﻿import { getSeoData } from '@/lib/getSeoData';
+import { getSeoData } from '@/lib/getSeoData';
 import MainMBAInductionProgram from '@/components/MBAInductionProgram/MainMBAInductionProgram';
 
 export async function generateMetadata() {

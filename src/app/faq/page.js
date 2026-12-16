@@ -1,4 +1,4 @@
-﻿import { getSeoData } from '@/lib/getSeoData';
+import { getSeoData } from '@/lib/getSeoData';
 import MainFaq from '@/components/Faq/MainFaq';
 
 export async function generateMetadata() {

@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { fadeUp, stagger } from '@/_lib/motion';
 import BottomLeftSquare from '../Common/BottomLeftSquare';

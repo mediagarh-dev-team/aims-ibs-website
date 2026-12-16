@@ -1,4 +1,4 @@
-﻿import { getSeoData } from '@/lib/getSeoData';
+import { getSeoData } from '@/lib/getSeoData';
 import MainInnovativePedagogy from '@/components/InnovativePedagogy/MainInnovativePedagogy';
 
 export async function generateMetadata() {

@@ -1,4 +1,4 @@
-﻿import { ArrowUpRight, Mail, Smartphone } from 'lucide-react';
+import { ArrowUpRight, Mail, Smartphone } from 'lucide-react';
 import { motion } from 'framer-motion';
 import BottomLeftSquare from '@/components/Common/BottomLeftSquare';
 import TopRightShape from '@/components/Common/TopRightShape';

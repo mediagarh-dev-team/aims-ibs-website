@@ -1,4 +1,4 @@
-﻿import Image from 'next/image';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { fadeUp, stagger } from '@/_lib/motion';
 import BottomLeftSquare from '../Common/BottomLeftSquare';

@@ -1,4 +1,4 @@
-﻿import { getSeoData } from '@/lib/getSeoData';
+import { getSeoData } from '@/lib/getSeoData';
 import MainExperienceAIMSIBS from '@/components/ExperienceAIMSIBS/MainExperienceAIMSIBS';
 
 export async function generateMetadata() {

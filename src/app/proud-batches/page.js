@@ -1,4 +1,4 @@
-﻿import { getSeoData } from '@/lib/getSeoData';
+import { getSeoData } from '@/lib/getSeoData';
 import MainBatch from '@/components/ProudBatches/MainBatch';
 
 export async function generateMetadata() {

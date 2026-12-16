@@ -1,4 +1,4 @@
-﻿import { getSeoData } from '@/lib/getSeoData';
+import { getSeoData } from '@/lib/getSeoData';
 import MainIndustryKnowledge from '@/components/IndustryKnowledge/MainIndustryKnowledge';
 
 export async function generateMetadata() {

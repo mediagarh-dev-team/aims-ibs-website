@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 import React from 'react';
 import CommonBanner from '../Common/CommonBanner';
 import { motion } from 'framer-motion';

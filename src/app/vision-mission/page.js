@@ -1,4 +1,4 @@
-﻿import { getSeoData } from '@/lib/getSeoData';
+import { getSeoData } from '@/lib/getSeoData';
 import MainVisionMission from '@/components/VisionMission/MainVisionMission';
 
 export async function generateMetadata() {

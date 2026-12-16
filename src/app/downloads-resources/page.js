@@ -1,4 +1,4 @@
-﻿import { getSeoData } from '@/lib/getSeoData';
+import { getSeoData } from '@/lib/getSeoData';
 import MainDownloadResources from '@/components/DownloadResources/MainDownloadResources';
 
 export async function generateMetadata() {

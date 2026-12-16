@@ -1,4 +1,4 @@
-﻿import { getSeoData } from '@/lib/getSeoData';
+import { getSeoData } from '@/lib/getSeoData';
 import MainAimsFamliy from '@/components/AimsFamily/MainAimsFamliy';
 
 export const dynamic = 'force-dynamic';

@@ -1,4 +1,4 @@
-﻿import { getSeoData } from '@/lib/getSeoData';
+import { getSeoData } from '@/lib/getSeoData';
 import MainPlacementStatistics from '@/components/PlacementStatistics/MainPlacementStatistics';
 
 export async function generateMetadata() {

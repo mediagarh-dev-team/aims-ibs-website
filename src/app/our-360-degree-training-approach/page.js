@@ -1,4 +1,4 @@
-﻿import { getSeoData } from '@/lib/getSeoData';
+import { getSeoData } from '@/lib/getSeoData';
 import MainOurTraningApproach from '@/components/OurTraningApproach/MainOurTraningApproach';
 
 export async function generateMetadata() {

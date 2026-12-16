@@ -1,4 +1,4 @@
-﻿import { getSeoData } from '@/lib/getSeoData';
+import { getSeoData } from '@/lib/getSeoData';
 import MainReasonsChooseAIMS from '@/components/21ReasonsChooseAIMS/MainReasonsChoose';
 
 export async function generateMetadata() {
