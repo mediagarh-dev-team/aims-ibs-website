@@ -35,6 +35,12 @@ const DEFAULTS = {
     keywords: 'AIMS IBS gallery, campus photos Bangalore, student life AIMS IBS, college events photos',
     path: '/gallery',
   },
+  'global-exposure': {
+    title: 'Global Exposure & International Exchange | AIMS IBS',
+    description: 'Global exposure trips, international industry visits, globally recognised credentials and university associations at AIMS IBS Bangalore.',
+    keywords: 'global exposure program, international exchange Bangalore, study abroad B-school, global credentials AIMS IBS',
+    path: '/global-exposure',
+  },
   'accreditations-affiliations': {
     title: 'Accreditations & Affiliations | AIMS IBS',
     description: 'AIMS IBS is accredited by leading national and international bodies ensuring world-class management education in Bangalore.',

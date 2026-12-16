@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "aims-ibs-website",
   "version": "0.1.0",
   "private": true,
@@ -6,8 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
-    "seed:faculty": "node scripts/final-seed-faculty.mjs"
+    "lint": "eslint"
   },
   "engines": {
     "node": ">=20.9.0"
@@ -53,3 +52,4 @@
     "tailwindcss": "^4.3.3"
   }
 }
+

@@ -13,6 +13,13 @@
 
 export const PAGE_REGISTRY = [
   {
+    slug: 'global-exposure',
+    title: 'Global Exposure',
+    description: 'Journey, exchange trips, credentials and international associations.',
+    href: '/admin/pages/global-exposure',
+    status: 'live',
+  },
+  {
     slug: 'gallery',
     title: 'Gallery',
     description: 'Campus life gallery — categories and images.',
