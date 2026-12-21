@@ -5,94 +5,154 @@ import { motion, MotionConfig } from "framer-motion";
 
 const BATCHES = [
     {
-        title: "UNZONE - Spreading one's wings",
+        title: "Big Welcome, Beyond Hello",
         description:
-            "Every great journey begins with a spark ",
-        img: "images/mba-induction-program/Container.webp"
+            "23 Sep · Break the ice and connect",
+        img: "images/mba-induction-program/Photo1.webp"
     },
     {
-        title: "Tricksteria & Uniquely You",
+        title: "All About U Factor",
         description:
-            "Students took a deep dive into self-discovery",
-        img: "images/mba-induction-program/Container-1.webp"
+            "24 Sep · Preeja Sridhar · The Mirror Test",
+        img: "images/mba-induction-program/Photo2.webp"
     },
     {
-        title: "Buddy Bonding & Bucket List",
+        title: "Takkar – Teams and Tussle",
         description:
-            "Strengthening our foundation",
-        img: "images/mba-induction-program/Container-14.webp"
+            "Takkar – Teams and Tussle",
+        img: "images/mba-induction-program/Photo3.webp"
     },
     {
-        title: "ALCHEMIST: Director’s Dialogue",
+        title: "Reflection",
         description:
-            "When experience meets ambition",
-        img: "images/mba-induction-program/Container-2.webp"
+            "26 Sep · Dr. Sainath · Learnings from Days 1–4",
+        img: "images/mba-induction-program/Photo4.webp"
     },
     {
-        title: "Deliver Under Pressure",
+        title: "Corporate Gateway",
         description:
-            "Case Study Analysis",
-        img: "images/mba-induction-program/Container-3.webp"
+            "28 Sep · Ms. Geetanjali Sharma · CEO lifestyle and the VUCA world",
+        img: "images/mba-induction-program/Photo5.webp"
     },
     {
-        title: "Expert Session on Digital Dive ",
+        title: "Wonder Coin ",
         description:
-            "Discover. Digitize. Dominate.",
-        img: "images/mba-induction-program/Container-4.webp"
+            "29 Sep · Turn ₹100 into more with creativity and marketing",
+        img: "images/mba-induction-program/Photo6.webp"
     },
     {
-        title: "SWOT & Self-Awareness Session",
+        title: "UDAAN: Energize Your Wings",
         description:
-            "Growth starts with knowing yourself",
-        img: "images/mba-induction-program/Container-13.webp"
+            "30 Sep · Mr. Sujith · Attitude and mindset for work life",
+        img: "images/mba-induction-program/Photo7.webp"
     },
     {
-        title: "Outdoor Adventure Day",
+        title: "From MBA Student to Business Professional",
         description:
-            "Defy the Limits",
-        img: "images/mba-induction-program/Container-5.webp"
+            "1 Oct · Mr. Rahul Singh",
+        img: "images/mba-induction-program/Photo8.webp"
     },
     {
-        title: "Biz Eyes",
+        title: "Group activity",
         description:
-            "Real-Time Learning Experience",
-        img: "images/mba-induction-program/Container-6.webp"
+            "2 Oct",
+        img: "images/mba-induction-program/Photo9.webp"
     },
     {
-        title: "Dandiya Night 2025",
+        title: "Catalyst",
         description:
-            "A night that celebrated culture",
-        img: "images/mba-induction-program/Container-7.webp"
+            "5 Oct · Celebrating Creativity, Innovation and Ideation",
+        img: "images/mba-induction-program/Photo10.webp"
     },
     {
-        title: "Master LinkedIn",
+        title: "Invictus Power Play",
         description:
-            "Build Your Professional Identity",
-        img: "images/mba-induction-program/Container-8.webp"
+            "6 Oct · Final Showdown",
+        img: "images/mba-induction-program/Photo11.webp"
     },
     {
-        title: "Thrive, Learn and Lead",
+        title: "Digital Identity",
         description:
-            "A powerful day of learning",
-        img: "images/mba-induction-program/Container-11.webp"
+            "7 Oct · Ms. Suma Anne Gowda",
+        img: "images/mba-induction-program/Photo12.webp"
     },
     {
-        title: "Roots to Fruits",
+        title: "Mythology to Management",
         description:
-            "Empowering Minds for Excellence",
-        img: "images/mba-induction-program/Container-9.webp"
+            "8 Oct · Ms. Soumya Narayan",
+        img: "images/mba-induction-program/Photo13.webp"
     },
     {
-        title: "Focus on Goal Setting",
+        title: "Goal Setting – Focus",
         description:
-            "Dreams turn into achievements",
-        img: "images/mba-induction-program/Container-10.webp"
+            "9 Oct · Dr. Yogananthan",
+        img: "images/mba-induction-program/Photo14.webp"
     },
     {
-        title: "Adventure Learning Program",
+        title: "Mega Treasure Hunt",
         description:
-            "A day packed with energy",
-        img: "images/mba-induction-program/Container-12.webp"
+            "12 Oct",
+        img: "images/mba-induction-program/Photo15.webp"
+    },
+    {
+        title: "Talent Show",
+        description:
+            "13 Oct",
+        img: "images/mba-induction-program/Photo16.webp"
+    },
+    {
+        title: "Garba Night & 12 Hours Marathon",
+        description:
+            "14 Oct",
+        img: "images/mba-induction-program/Photo17.webp"
+    },
+    {
+        title: "Physical Fitness Activity",
+        description:
+            "15 Oct",
+        img: "images/mba-induction-program/Photo18.webp"
+    },
+    {
+        title: "Imprint Time with Alumni",
+        description:
+            "16 Oct",
+        img: "images/mba-induction-program/Photo19.webp"
+    },
+    {
+        title: "Week 4 Reflections",
+        description:
+            "17 Oct",
+        img: "images/mba-induction-program/Photo20.webp"
+    },
+    {
+        title: "Biz Eyes – Malls Visit",
+        description:
+            "19 Oct",
+        img: "images/mba-induction-program/Photo21.webp"
+    },
+    {
+        title: "Book Review – Author Wisdom",
+        description:
+            "20 Oct",
+        img: "images/mba-induction-program/Photo22.webp"
+    },
+    {
+        title: "WOW Event – AIKYAM",
+        description:
+            "22 Oct",
+        img: "images/mba-induction-program/Photo23.webp"
+    },
+    {
+        title: "Spartans Event",
+        description:
+            "23 Oct",
+        img: "images/mba-induction-program/Photo24.webp"
+    },
+    {
+        title: "Reflections",
+        description:
+            "24 Oct",
+        img: "images/mba-induction-program/Photo25.webp"
     },
 ];
 
