@@ -79,14 +79,10 @@ export default function WhyIsTheUniqueApproach() {
               variants={fadeUp}
               className="mt-6 max-w-[600px] text-sm leading-relaxed text-white/90 lg:text-[16px] lg:leading-[1.7]"
             >
-              The 360° Training Approach at AIMS IBS means you’re not just studying theory, you’re developing all the
-              skills and experiences needed to succeed in today’s competitive world.
+              The 360° Training Approach at AIMS IBS means you’re not just studying theory, you’re developing all the skills and experiences needed to succeed in today’s competitive world.
               <br />
-              It covers everything: from building your technical knowledge and practical skills to shaping your
-              personality, career mindset, and global outlook. You get hands-on projects, industry exposure, personality
-              development, mentorship, and even international opportunities — all woven into your PG program. <br />
-              This all-around training ensures you graduate confident, capable, and ready for any challenge, whether
-              it’s your first job or your future career growth.
+              It covers everything: from building your technical knowledge and practical skills to shaping your personality, career mindset, and global outlook. You get hands-on projects, industry exposure, personality development, mentorship, and even international opportunities — all woven into your PG program.
+              This all-around training ensures you graduate confident, capable, and ready for any challenge, whether it’s your first job or your future career growth.
             </motion.p>
           </motion.div>
         </div>
