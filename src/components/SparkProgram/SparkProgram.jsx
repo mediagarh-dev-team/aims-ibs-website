@@ -91,30 +91,31 @@ const SKILLS_PROGRAMS = [
 const PRACTICAL_ITEMS = [
   "Live Projects",
   "Internships",
-  "Core Skills Sessions",
-  "Research Paper",
-  "Industry Visits",
-  "Corporate Connect",
-  "Research Projects",
+  "Case Study Sessions",
+  "Industrial Visits",
+  "Industry Experts Sessions",
+  "Corporate Connect Series",
+  "Research Papers",
   "Life Skills Programs",
-  "Business Presentations",
+  "Business Presentation",
 ];
 
 const ATTITUDE_ITEMS = [
   "Persona Coaching",
   "Communication Skills",
-  "Leadership Grooming",
-  "Personality Development",
-  "Body Language",
-  "Competitive Etiquette",
-  "Tutoring System",
-  "Public Speaking Techniques",
+  "Confidence Building",
   "Presentation Skills",
+  "Body Language",
+  "Corporate Etiquette",
+  "Winning Attitude",
+  "Time & Priority Management",
+  "Resume Preparation",
+  "Training to Face Interviews",
   "Mock Interviews",
-  "Lateral Thinking",
-  "Stress Management",
+  "Group Discussion Skills",
   "Aptitude Training",
-  "Analytical & Critical Thinking",
+  "Emotional & Mental Health",
+  "Stress Management",
 ];
 
 const MEGA_EVENTS = [
@@ -150,13 +151,11 @@ const RECREATION_CARDS = [
 
 const KNOWLEDGE_ITEMS = [
   "University Syllabus",
-  "Awareness Programs",
-  "Supplement Seminars/Discussions",
-  "Current Affairs & Media",
+  "Awareness Workshops",
+  "Subject Enrichment Activities",
+  "Current Affairs Discussions",
   "Panel Discussions",
-  "Concept Revision",
-  "Guest Lectures",
-  "Library",
+  "Concept Review Sessions",
 ];
 
 /* ─────────────────────────────────────────────
@@ -334,7 +333,7 @@ function AttitudeContent() {
       letter="A"
       first="Attitude"
       rest="& Personality"
-      sub="Campus 2 Corporate"
+      sub="Campus 2 Corporate Placement Preparation Program"
       items={ATTITUDE_ITEMS}
     />
   );
