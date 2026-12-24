@@ -116,13 +116,13 @@ export default function AimsExperience() {
                 </motion.div>
 
                 {/* ── Left image: sirf desktop (lg+) ── */}
-                <div className="pointer-events-none absolute left-[-8%] top-[60%] hidden -translate-y-1/2 lg:block max-w-[540px]">
+                <div className="pointer-events-none  lg:left-[-8%] lg:top-[60%]  lg:-translate-y-1/2 lg:absolute lg:max-w-[540px]">
                     <motion.div variants={fromLeft}>
                         <motion.div {...float()}>
                             <Image
                                 src={IMG + "HeroImage.webp"}
                                 alt="AIMS IBS students on an outing"
-                                width={460}
+                                width={500}
                                 height={700}
                                 unoptimized
                                 className="h-auto w-full"
@@ -132,7 +132,7 @@ export default function AimsExperience() {
                 </div>
 
                 {/* ── Right image: mobile me content ke baad, desktop pe right side ── */}
-                <div className="pointer-events-none  lg:absolute lg:right-[-8%] lg:top-1/2 lg:-translate-y-1/2 max-w-[540px]">
+                <div className="pointer-events-none hidden lg:block lg:absolute lg:right-[-8%] lg:top-1/2 lg:-translate-y-1/2 max-w-[540px]">
                     <motion.div variants={fromRight}>
                         <motion.div {...float(1.2)}>
                             <Image

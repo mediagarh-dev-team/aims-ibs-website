@@ -9,7 +9,7 @@ import StudentLife from "./StudentLife";
 import ExperienceCta from "./ExperienceCta";
 import GlobalExposure from "./GlobalExposure";
 const BANNER_DESKTOP = `${process.env.IMG_PATH}images/aims-experience/` + "Container-3.webp";
-const BANNER_MOBILE = `${process.env.IMG_PATH}images/aims-experience/` + "Container-3.webp";
+const BANNER_MOBILE = `${process.env.IMG_PATH}images/aims-experience/` + "Marqueeband-mobile.webp";
 
 export default function MainAIMSExperience() {
     return (
