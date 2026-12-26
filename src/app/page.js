@@ -1,6 +1,9 @@
 import MainHome from '@/components/Home/MainHome';
 import { getSeoData } from '@/lib/getSeoData';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export async function generateMetadata() {
   return getSeoData('home');
 }
