@@ -1,8 +1,8 @@
-import MainHome from '@/components/Home/MainHome';
-import { getSeoData } from '@/lib/getSeoData';
-
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
+
+import MainHome from '@/components/Home/MainHome';
+import { getSeoData } from '@/lib/getSeoData';
 
 export async function generateMetadata() {
   return getSeoData('home');
@@ -16,7 +16,7 @@ async function getHomePageContent() {
         : 'http://localhost:3000';
 
     const res = await fetch(`${baseUrl}/api/pages/home`, {
-      next: { revalidate: 60 }, // revalidate every 60 seconds
+      next: { revalidate: 10 }, // revalidate every 60 seconds
     });
 
     if (!res.ok) return null;
