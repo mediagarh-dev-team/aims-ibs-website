@@ -174,7 +174,7 @@ function getBaseUrl() {
 async function fetchSeoDoc(slug) {
   try {
     const res = await fetch(`${getBaseUrl()}/api/seo/${encodeURIComponent(slug)}`, {
-      next: { revalidate: 3600 },
+      next: { revalidate: 10 },
       headers: { 'x-internal': '1' },
     });
     if (!res.ok) return null;

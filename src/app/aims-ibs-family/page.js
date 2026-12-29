@@ -13,7 +13,7 @@ async function getFamilyPageContent() {
       ? process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, '')
       : 'http://localhost:3000';
     const res = await fetch(`${baseUrl}/api/pages/aims-ibs-family`, {
-      next: { revalidate: 60 },
+      next: { revalidate: 10 },
     });
     if (!res.ok) return null;
     const json = await res.json();

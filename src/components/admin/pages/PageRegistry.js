@@ -41,6 +41,13 @@ export const PAGE_REGISTRY = [
     status: 'live',
   },
   {
+    slug: 'experiential-learning',
+    title: 'Experiential Learning',
+    description: 'Industrial visits, case-o-mania, live presentations and adventure trips.',
+    href: '/admin/pages/experiential-learning',
+    status: 'live',
+  },
+  {
     slug: 'vision-mission',
     title: 'Vision & Mission',
     description: 'Institute vision, mission and values.',
