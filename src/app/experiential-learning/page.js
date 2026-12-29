@@ -1,6 +1,10 @@
 import { notFound } from 'next/navigation';
 import MainExperientialLearning from '@/components/ExperientialLearning/MainExperientialLearning';
 import { getSeoData } from '@/lib/getSeoData';
+import { connectDB } from '@/lib/mongodb';
+import ExperientialLearningPageModel from '@/models/ExperientialLearningPage';
+
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata() {
   return getSeoData('experiential-learning');
@@ -8,22 +12,13 @@ export async function generateMetadata() {
 
 async function getExperientialLearningData() {
   try {
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
-    const res = await fetch(`${baseUrl}/api/pages/experiential-learning`, {
-      next: { revalidate: 10 }, // Revalidate every 10 seconds
-    });
-
-    if (!res.ok) {
-      if (res.status === 404) {
-        return null;
-      }
-      throw new Error('Failed to fetch experiential learning data');
-    }
-
-    const result = await res.json();
-    return result.data;
-  } catch (error) {
-    console.error('Error fetching experiential learning data:', error);
+    await connectDB();
+    const doc = await ExperientialLearningPageModel.findOne(
+      { _key: 'experiential-learning', isPublished: true },
+      { _key: 0, __v: 0 },
+    ).lean();
+    return doc ? JSON.parse(JSON.stringify(doc)) : null;
+  } catch {
     return null;
   }
 }
@@ -31,10 +26,7 @@ async function getExperientialLearningData() {
 export default async function ExperientialLearningPage() {
   const data = await getExperientialLearningData();
 
-  // If no data or not published, show 404
-  if (!data) {
-    notFound();
-  }
+  if (!data) notFound();
 
   return <MainExperientialLearning data={data} />;
 }
