@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import { cache } from 'react';
 import MainBlogDetail from '@/components/Blogs/BlogDetails/MainBlogDetail';
 import { generateSEO } from '@/_helper/seo';
 import { connectDB } from '@/lib/mongodb';
@@ -6,7 +7,13 @@ import Blog from '@/models/Blog';
 
 export const dynamic = 'force-dynamic';
 
-async function getBlog(slug) {
+/**
+ * React cache() deduplicates calls with the same slug within one request.
+ * generateMetadata and the page component both call getBlog(slug) — without
+ * cache() they hit the DB twice on a cold start and the second call can get
+ * null while the connection is still warming up.
+ */
+const getBlog = cache(async (slug) => {
   try {
     await connectDB();
     const blog = await Blog.findOne({ slug, isPublished: true })
@@ -17,7 +24,7 @@ async function getBlog(slug) {
   } catch {
     return null;
   }
-}
+});
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;

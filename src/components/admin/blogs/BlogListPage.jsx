@@ -8,17 +8,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
-import {
-  Plus,
-  Search,
-  Pencil,
-  Trash2,
-  Loader2,
-  Star,
-  ChevronLeft,
-  ChevronRight,
-  FileText,
-} from 'lucide-react';
+import { Plus, Search, Pencil, Trash2, Loader2, Star, ChevronLeft, ChevronRight, FileText } from 'lucide-react';
 import { useAdminAuth } from '../AdminAuthProvider';
 
 function StatusBadge({ published }) {
@@ -40,7 +30,7 @@ function formatDate(dateStr) {
 
 export default function BlogListPage() {
   const router = useRouter();
-  const { getToken } = useAdminAuth();
+  const { getToken, loading: authLoading } = useAdminAuth();
 
   const [blogs, setBlogs] = useState([]);
   const [total, setTotal] = useState(0);
@@ -69,6 +59,8 @@ export default function BlogListPage() {
   }, [search]);
 
   const fetchBlogs = useCallback(async () => {
+    // Wait until auth is ready — otherwise getToken() returns null
+    if (authLoading) return;
     setLoading(true);
     try {
       const params = new URLSearchParams({ page, limit });
@@ -87,7 +79,7 @@ export default function BlogListPage() {
     } finally {
       setLoading(false);
     }
-  }, [page, debouncedSearch, getToken]);
+  }, [page, debouncedSearch, getToken, authLoading]);
 
   useEffect(() => {
     fetchBlogs();
@@ -124,7 +116,9 @@ export default function BlogListPage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-xl font-bold text-[#090909]">All Blogs</h1>
-          <p className="mt-0.5 text-sm text-[#888]">{total} post{total !== 1 ? 's' : ''} total</p>
+          <p className="mt-0.5 text-sm text-[#888]">
+            {total} post{total !== 1 ? 's' : ''} total
+          </p>
         </div>
         <button
           type="button"
@@ -194,9 +188,7 @@ export default function BlogListPage() {
                   <tr key={blog._id} className="group transition hover:bg-[#FAFAFC]">
                     <td className="px-5 py-3.5">
                       <div className="flex items-center gap-2">
-                        {blog.isFeatured && (
-                          <Star className="size-3.5 shrink-0 fill-amber-400 text-amber-400" />
-                        )}
+                        {blog.isFeatured && <Star className="size-3.5 shrink-0 fill-amber-400 text-amber-400" />}
                         <div>
                           <p className="font-medium text-[#090909] leading-snug line-clamp-1">{blog.title}</p>
                           <p className="mt-0.5 text-[11px] text-[#999]">{blog.author}</p>
@@ -205,18 +197,14 @@ export default function BlogListPage() {
                     </td>
                     <td className="hidden px-4 py-3.5 md:table-cell">
                       <span className="text-xs text-[#666]">
-                        {blog.categories?.length
-                          ? blog.categories.map((c) => c.name).join(', ')
-                          : '—'}
+                        {blog.categories?.length ? blog.categories.map((c) => c.name).join(', ') : '—'}
                       </span>
                     </td>
                     <td className="px-4 py-3.5">
                       <StatusBadge published={blog.isPublished} />
                     </td>
                     <td className="hidden px-4 py-3.5 lg:table-cell">
-                      <span className="text-xs text-[#999]">
-                        {formatDate(blog.publishedAt || blog.createdAt)}
-                      </span>
+                      <span className="text-xs text-[#999]">{formatDate(blog.publishedAt || blog.createdAt)}</span>
                     </td>
                     <td className="px-4 py-3.5">
                       <div className="flex items-center justify-end gap-1">

@@ -32,7 +32,7 @@ export async function connectDB() {
   if (!cached.promise) {
     const opts = {
       dbName: 'aims-ibs-db',
-      bufferCommands: false,
+      bufferCommands: true,
       maxPoolSize: 10,
       serverSelectionTimeoutMS: 10000,
       socketTimeoutMS: 45000,

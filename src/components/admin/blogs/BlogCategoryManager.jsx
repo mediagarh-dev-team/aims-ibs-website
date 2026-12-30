@@ -32,7 +32,7 @@ function StatusBadge({ active }) {
 }
 
 export default function BlogCategoryManager() {
-  const { getToken } = useAdminAuth();
+  const { getToken, loading: authLoading } = useAdminAuth();
 
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -62,6 +62,7 @@ export default function BlogCategoryManager() {
   }
 
   async function fetchCategories() {
+    if (authLoading) return;
     setLoading(true);
     try {
       const res = await fetch('/api/admin/blogs/categories', {
@@ -80,7 +81,7 @@ export default function BlogCategoryManager() {
   useEffect(() => {
     fetchCategories();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [authLoading]);
 
   /* ── auto-slug from name in create form ── */
   function handleNewNameChange(val) {
@@ -141,7 +142,7 @@ export default function BlogCategoryManager() {
       const json = await res.json();
       if (json.success) {
         setCategories((prev) =>
-          prev.map((c) => (c._id === editId ? json.data : c)).sort((a, b) => a.name.localeCompare(b.name))
+          prev.map((c) => (c._id === editId ? json.data : c)).sort((a, b) => a.name.localeCompare(b.name)),
         );
         setEditId(null);
         showToast('Category updated');
@@ -237,7 +238,9 @@ export default function BlogCategoryManager() {
             </div>
           </div>
           <div>
-            <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-[#555]">Description</label>
+            <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-[#555]">
+              Description
+            </label>
             <input
               value={newDesc}
               onChange={(e) => setNewDesc(e.target.value)}
@@ -275,9 +278,7 @@ export default function BlogCategoryManager() {
         ) : error ? (
           <div className="px-5 py-10 text-center text-sm text-red-600">{error}</div>
         ) : categories.length === 0 ? (
-          <div className="px-5 py-10 text-center text-sm text-[#999]">
-            No categories yet. Create one above.
-          </div>
+          <div className="px-5 py-10 text-center text-sm text-[#999]">No categories yet. Create one above.</div>
         ) : (
           <div className="divide-y divide-[#F5F5F5]">
             {categories.map((cat) =>
@@ -286,7 +287,9 @@ export default function BlogCategoryManager() {
                 <div key={cat._id} className="bg-[#FAFAFC] p-4 space-y-3">
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div>
-                      <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-[#555]">Name</label>
+                      <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-[#555]">
+                        Name
+                      </label>
                       <input
                         value={editForm.name}
                         onChange={(e) => handleEditNameChange(e.target.value)}
@@ -294,7 +297,9 @@ export default function BlogCategoryManager() {
                       />
                     </div>
                     <div>
-                      <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-[#555]">Slug</label>
+                      <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-[#555]">
+                        Slug
+                      </label>
                       <input
                         value={editForm.slug}
                         onChange={(e) => setEditForm((p) => ({ ...p, slug: e.target.value }))}
@@ -303,7 +308,9 @@ export default function BlogCategoryManager() {
                     </div>
                   </div>
                   <div>
-                    <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-[#555]">Description</label>
+                    <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-[#555]">
+                      Description
+                    </label>
                     <input
                       value={editForm.description}
                       onChange={(e) => setEditForm((p) => ({ ...p, description: e.target.value }))}
@@ -362,7 +369,11 @@ export default function BlogCategoryManager() {
                       title={cat.isActive ? 'Deactivate' : 'Activate'}
                       className="grid size-8 place-items-center rounded-lg text-[#BBBBBB] transition hover:bg-[#F5F5FA] hover:text-[#43358F]"
                     >
-                      {cat.isActive ? <ToggleRight className="size-4 text-[#43358F]" /> : <ToggleLeft className="size-4" />}
+                      {cat.isActive ? (
+                        <ToggleRight className="size-4 text-[#43358F]" />
+                      ) : (
+                        <ToggleLeft className="size-4" />
+                      )}
                     </button>
                     {/* Edit */}
                     <button
@@ -382,7 +393,7 @@ export default function BlogCategoryManager() {
                     </button>
                   </div>
                 </div>
-              )
+              ),
             )}
           </div>
         )}
