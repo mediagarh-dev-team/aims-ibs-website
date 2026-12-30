@@ -48,6 +48,13 @@ export const PAGE_REGISTRY = [
     status: 'live',
   },
   {
+    slug: 'industry-experts',
+    title: 'Mentoring by Industry Experts',
+    description: 'Banner, key objectives, mentor panel and mentoring sessions.',
+    href: '/admin/pages/industry-experts',
+    status: 'live',
+  },
+  {
     slug: 'vision-mission',
     title: 'Vision & Mission',
     description: 'Institute vision, mission and values.',

@@ -549,9 +549,6 @@ export function PdfUpload({ value, onChange }) {
           <div className="h-full rounded-full bg-[#43358F] transition-all" style={{ width: `${progress}%` }} />
         </div>
       )}
-      <p className="text-[10px] text-[#999]">
-        Saved to <code className="rounded bg-[#F5F5FA] px-1">public/pdfs/</code>
-      </p>
       {error && <p className="text-[11px] text-red-600">{error}</p>}
     </div>
   );
