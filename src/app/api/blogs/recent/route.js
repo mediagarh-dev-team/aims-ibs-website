@@ -7,6 +7,7 @@
 
 import { connectDB } from '@/lib/mongodb';
 import Blog from '@/models/Blog';
+import BlogCategory from '@/models/BlogCategory'; // required so Mongoose registers schema before populate()
 import { successResponse, errorResponse } from '@/lib/apiResponse';
 
 export async function GET() {

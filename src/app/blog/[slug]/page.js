@@ -4,6 +4,7 @@ import MainBlogDetail from '@/components/Blogs/BlogDetails/MainBlogDetail';
 import { generateSEO } from '@/_helper/seo';
 import { connectDB } from '@/lib/mongodb';
 import Blog from '@/models/Blog';
+import '@/models/BlogCategory'; // register schema so populate('categories') works
 
 export const dynamic = 'force-dynamic';
 

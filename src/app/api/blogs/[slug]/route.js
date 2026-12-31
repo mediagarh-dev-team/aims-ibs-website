@@ -7,6 +7,7 @@
 
 import { connectDB } from '@/lib/mongodb';
 import Blog from '@/models/Blog';
+import '@/models/BlogCategory'; // register schema so populate('categories') works
 import { successResponse, errorResponse } from '@/lib/apiResponse';
 
 export async function GET(req, context) {

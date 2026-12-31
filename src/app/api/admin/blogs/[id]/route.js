@@ -10,6 +10,7 @@
 
 import { connectDB } from '@/lib/mongodb';
 import Blog from '@/models/Blog';
+import BlogCategory from '@/models/BlogCategory'; // required so Mongoose registers the schema before populate()
 import { withAuth } from '@/middleware/withAuth';
 import { successResponse, errorResponse } from '@/lib/apiResponse';
 
